@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_qa_mobile.html
+Disallow: /_video_viewer.html
+
+Sitemap: https://arpimessenger.alwaysdata.net/sitemap.xml

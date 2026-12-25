@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6750A4">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARPI">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="ARPI — мессенджер с чатами, звонками, Shorts, подарками и ARPI Pay. Работает в браузере и как приложение на iPhone и Android.">
+<link rel="canonical" href="https://arpimessenger.alwaysdata.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARPI">
+<meta property="og:title" content="ARPI — мессенджер">
+<meta property="og:description" content="Чаты, звонки, Shorts, подарки и ARPI Pay в одном приложении.">
+<meta property="og:url" content="https://arpimessenger.alwaysdata.net/">
+<meta property="og:image" content="https://arpimessenger.alwaysdata.net/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARPI — мессенджер">
+<meta name="twitter:description" content="Чаты, звонки, Shorts, подарки и ARPI Pay в одном приложении.">
+<meta name="twitter:image" content="https://arpimessenger.alwaysdata.net/icon-512.png">
+<link rel="preconnect" href="https://arpimessenger.alwaysdata.net" crossorigin>
+<title>ARPI — мессенджер</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=33">
+<link rel="apple-touch-icon" href="icon-192.png?v=33">
+<link rel="manifest" href="manifest.webmanifest?v=33">
+<script src="theme.js?v=33"></script>
+<link rel="preload" href="app.js?v=38" as="script" fetchpriority="high">
+<link rel="stylesheet" href="v30.css?v=33">
+<link rel="stylesheet" href="extra.css?v=33">
+<link rel="stylesheet" href="style.css?v=36">
+<style>
+  /* Скрываем внешний бейдж Netlify, который вставляется на бесплатном тарифе. */
+  #nl-badge-frame,
+  iframe#nl-badge-frame {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    border: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
+<script>
+  (function () {
+    function dropNetlifyBadge() {
+      var frame = document.getElementById('nl-badge-frame');
+      if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
+    }
+    dropNetlifyBadge();
+    document.addEventListener('DOMContentLoaded', dropNetlifyBadge);
+    window.addEventListener('load', dropNetlifyBadge);
+    var tries = 0;
+    var timer = setInterval(function () {
+      dropNetlifyBadge();
+      if (++tries >= 20) clearInterval(timer);
+    }, 1000);
+  })();
+</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d6d"></stop>
+      <stop offset=".28" stop-color="#ffb347"></stop>
+      <stop offset=".52" stop-color="#5ee7a0"></stop>
+      <stop offset=".76" stop-color="#4facfe"></stop>
+      <stop offset="1" stop-color="#b06ab3"></stop>
+    </linearGradient>
+  </defs>
+  <symbol id="i-premium-house" viewBox="0 0 24 24">
+    <path d="M3.2 10.6 12 3.4l8.8 7.2" fill="none" stroke="url(#g-rainbow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M5.8 9.3V20h12.4V9.3" fill="none" stroke="url(#g-rainbow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M9.9 20v-4.4a2.1 2.1 0 0 1 4.2 0V20" fill="none" stroke="url(#g-rainbow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M16 9V4l1-1V2H7v1l1 1v5l-4 4v1h6v8h2v-8h6v-1l-2-4Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M3.4 10.9 12 3.7l8.6 7.2"/>
+    <path d="M5.9 9.5V20h12.2V9.5"/>
+    <path d="M9.6 17.4 12 11.2l2.4 6.2"/>
+    <path d="M10.4 15.1h3.2"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.7L4 19.6l1.4-4.7A7.5 7.5 0 1 1 20 11.5Z"/></symbol>
+  <symbol id="i-channel" viewBox="0 0 24 24"><path d="M4 10.2v3.6a1 1 0 0 0 1 1h2.2L13 18.6V5.4L7.2 9.2H5a1 1 0 0 0-1 1Z"/><path d="M16.4 9.4a4 4 0 0 1 0 5.2"/><path d="M19.1 6.9a8 8 0 0 1 0 10.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.2 4.2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 19.6a7.2 7.2 0 0 1 14.4 0"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.2" width="6" height="10.6" rx="3"/><path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0"/><path d="M12 17.8V21M8.6 21h6.8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.8h3.1l1.5 3.9-2 1.4a11.6 11.6 0 0 0 5.9 5.9l1.4-2 3.9 1.5v3.1a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 6a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7.2l3.8 3.8v13.2H6.5Z"/><path d="M13.7 3.5v3.8h3.8"/><path d="M9.2 12.4h5.6M9.2 15.8h5.6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.6v11.2"/><path d="m7.6 10.6 4.4 4.4 4.4-4.4"/><path d="M4.6 19.8h14.8"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5.2v13.6M5.2 12h13.6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.4 3.6 3.9 10.2l6.1 2.9 2.9 6.1 7.5-15.6Z"/><path d="m10 13 4.4-4.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.2 6.2 11.6 11.6M17.8 6.2 6.2 17.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.8 5.2 8 12l6.8 6.8"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14.2 4.8h4.6a1.2 1.2 0 0 1 1.2 1.2v12a1.2 1.2 0 0 1-1.2 1.2h-4.6"/><path d="M9.8 8.2 6 12l3.8 3.8"/><path d="M6 12h8.6"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path d="m12 3.2 2.1 1.5 2.6-.2 1 2.4 2.2 1.5-.8 2.5.8 2.5-2.2 1.5-1 2.4-2.6-.2-2.1 1.5-2.1-1.5-2.6.2-1-2.4-2.2-1.5.8-2.5-.8-2.5 2.2-1.5 1-2.4 2.6.2L12 3.2Z"/><path d="m8.8 12 2.2 2.2 4.5-4.5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4.2 18.4h15.6M5.4 15.6 3.6 7.4l4.9 3.3L12 5l3.5 5.7 4.9-3.3-1.8 8.2z"/><circle cx="12" cy="4.4" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.3 2.4 3.5 5.2 3.5 8.4s-1.2 6-3.5 8.4c-2.3-2.4-3.5-5.2-3.5-8.4s1.2-6 3.5-8.4Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.4" width="14" height="9.2" rx="2.2"/><path d="M8.4 10.4V8a3.6 3.6 0 0 1 7.2 0v2.4"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9.2" cy="8.2" r="3.3"/><path d="M3 19.4a6.2 6.2 0 0 1 12.4 0"/><path d="M16.2 5.4a3.3 3.3 0 0 1 0 6.4"/><path d="M17.6 13.6a5.6 5.6 0 0 1 3.6 5.2"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="18.4" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="2.2"/><path d="m4.4 7 7.6 5.6L19.6 7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.6 12S6 6.4 12 6.4 21.4 12 21.4 12 18 17.6 12 17.6 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m4 4 16 16"/><path d="M9.6 5.8A9.7 9.7 0 0 1 12 5.4c6 0 9.4 6.6 9.4 6.6a16.9 16.9 0 0 1-3.2 4.1"/><path d="M6.3 7.7A16.4 16.4 0 0 0 2.6 12s3.4 6.6 9.4 6.6a9.5 9.5 0 0 0 4-.9"/><path d="M9.9 9.9a2.9 2.9 0 0 0 4.1 4.1"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.4 13.7 9l5.6 1.7-5.6 1.7L12 18l-1.7-5.6L4.7 10.7 10.3 9 12 3.4Z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7.2h8.6M17.4 7.2H20M4 16.8h2.6M11.4 16.8H20"/><circle cx="15" cy="7.2" r="2"/><circle cx="9" cy="16.8" r="2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.6" y="4.6" width="16.8" height="14.8" rx="2.4"/><circle cx="9" cy="9.6" r="1.5"/><path d="m4.7 17.2 4.7-4.2 3.5 3 2.4-2 4.2 3.8"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.8 8.7h3.4L9 6.4h6l1.8 2.3h3.4v9.2H3.8z"/><circle cx="12" cy="13.1" r="3.2"/></symbol>
+  <symbol id="i-emoji" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.6 14.3a4.2 4.2 0 0 0 6.8 0"/><circle cx="9.2" cy="9.8" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sticker" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 1 8.6 7.3c-.6-.1-.8-.6-.5-1.1.3-.5 0-1.1-.6-1.1H7.6c-3.2 1.1-3.2-3.4-3-5.1Z"/><path d="M14.2 4.9a7.4 7.4 0 0 1 5 5l-3.2 1.1a1.3 1.3 0 0 0-.8 1.7l1 3.1"/><circle cx="9.4" cy="10.4" r="1" fill="currentColor" stroke="none"/><circle cx="13.6" cy="10.4" r="1" fill="currentColor" stroke="none"/><path d="M9.4 13.8a3.4 3.4 0 0 0 5 0"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.2" y="6.6" width="12" height="10.8" rx="2.6"/><path d="m15.2 11 5.6-3.2v8.4L15.2 13Z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.4" y="6.2" width="17.2" height="12.6" rx="3"/><path d="M3.4 10.4h11.2"/><circle cx="17" cy="14.6" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-story" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" stroke-dasharray="3 2.4"/><path d="M12 7.4v5l3 1.8"/></symbol>
+  <symbol id="i-saved" viewBox="0 0 24 24"><path d="M6.4 4.4h11.2v15.2L12 15.4l-5.6 4.2Z"/></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24"><rect x="3.2" y="5.6" width="12.4" height="9.2" rx="1.8"/><path d="M6.6 18.4h5.6"/><rect x="16.6" y="9.8" width="4.2" height="8.6" rx="1.4"/></symbol>
+  <symbol id="i-folders" viewBox="0 0 24 24"><path d="M3.4 7.2a2 2 0 0 1 2-2h3.3l2 2.2h6.9a2 2 0 0 1 2 2v7.4a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.6S4.4 15 4.4 9.6a4.2 4.2 0 0 1 7.6-2.3 4.2 4.2 0 0 1 7.6 2.3c0 5.4-7.6 10-7.6 10Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.6 5.6 6.4 6.4-6.4 6.4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.4 19.6h4l10-10a2.1 2.1 0 0 0-3-3l-10 10Z"/><path d="M14.4 6.6l3 3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18.2 15.4V11a6.2 6.2 0 1 0-12.4 0v4.4L4.2 18h15.6Z"/><path d="M10 20.4a2.3 2.3 0 0 0 4 0"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.8"/><path d="M2.8 9.8h18.4"/><path d="M6.4 15h4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.6" y="9.8" width="16.8" height="10.2" rx="1.8"/><path d="M3.6 13.6h16.8M12 9.8v10.2"/><path d="M12 9.8C10.6 7 9.4 5.6 7.8 5.6a2.1 2.1 0 0 0 0 4.2Z"/><path d="M12 9.8C13.4 7 14.6 5.6 16.2 5.6a2.1 2.1 0 0 1 0 4.2Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.6 19 12 8.2 18.4Z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.4 11.6a8.4 8.4 0 0 1-12.3 7.4L3.6 20.4l1.5-4.5a8.4 8.4 0 1 1 15.3-4.3Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.6 7.2h14.8"/><path d="M9.2 7.2V5.4h5.6v1.8"/><path d="M6.6 7.2 7.8 20h8.4l1.2-12.8"/><path d="M10.2 10.8v5.6M13.8 10.8v5.6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.4v13.2M15 5.4v13.2"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="7.4" y="7.4" width="3.2" height="3.2"/><rect x="13.4" y="7.4" width="3.2" height="3.2"/><rect x="7.4" y="13.4" width="3.2" height="3.2"/><path d="M13.6 13.6h3M17 13.6v3M13.6 17h3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2.4"/><path d="M15.6 5.6v-.8a2.4 2.4 0 0 0-2.4-2.4H6.4a2.4 2.4 0 0 0-2.4 2.4v6.8a2.4 2.4 0 0 0 2.4 2.4h.8"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.6" cy="5.6" r="2.6"/><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="18.4" r="2.6"/><path d="m8.7 10.7 6.6-3.8M8.7 13.3l6.6 3.8"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.4h3.2L12 5.4v13.2l-4.8-4H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+<symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M4 9.4h3.2L12 5.4v13.2l-4.8-4H4z"/><path d="m15.4 9.4 5.2 5.2m0-5.2-5.2 5.2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8" r="3.4"/><path d="M3.4 19.4a5.8 5.8 0 0 1 11.6 0"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6.6M17.6 14.6a5.8 5.8 0 0 1 3 4.8"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3.2" y="4.4" width="17.6" height="12.2" rx="2"/><path d="M8.4 20h7.2M12 16.6V20"/><path d="m7.2 12.4 2.2-4.2 2.6 3 2-2.4 2.8 4.6"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.4c1.1 3.2-1.7 4.6-1.7 7.2 0 1.4 1 2.4 2.2 2.4 1.5 0 2.3-1.2 2.3-2.9 2.5 1.7 4 4 4 6.5a6.8 6.8 0 0 1-13.6 0c0-4.1 4.3-6.4 6.8-13.2Z"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="M14.8 4.6l4.6 4.6-8 8-4.6-4.6Z"/><path d="M6.8 12.6 4 20l7.4-2.8"/></symbol>
+<symbol id="i-plus-video" viewBox="0 0 24 24"><rect x="3.2" y="6.6" width="12" height="10.8" rx="2.6"/><path d="m15.2 11 5.6-3.2v8.4L15.2 13Z"/><path d="M9.2 9.4v5.2M6.6 12h5.2"/></symbol>
+  <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 8.4v7.2M8.4 12h7.2"/></symbol>
+</svg>
+
+<!-- ================= ЭКРАН ВХОДА ================= -->
+<section class="auth" id="auth">
+  <div class="auth-orb auth-orb-1"></div>
+  <div class="auth-orb auth-orb-2"></div>
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-mark brand-mark-pixel" aria-hidden="true"></div>
+      <div>
+        <h1>ARPI</h1>
+        <p>мессенджер</p>
+      </div>
+    </div>
+
+    <div class="segmented" id="segmented">
+      <span class="seg-indicator" id="seg-indicator"></span>
+      <button class="seg-btn is-active" data-mode="login" type="button">Вход</button>
+      <button class="seg-btn" data-mode="register" type="button">Регистрация</button>
+    </div>
+
+    <form id="auth-form" novalidate>
+      <div class="photo-pick" id="field-photo" hidden>
+        <button class="photo-pick-btn" type="button" id="photo-pick" aria-label="Добавить фото профиля">
+          <span class="photo-pick-avatar" id="photo-preview">
+            <svg class="ico"><use href="#i-camera"></use></svg>
+          </span>
+          <span class="photo-pick-add">
+            <svg class="ico"><use href="#i-add"></use></svg>
+          </span>
+        </button>
+        <div class="photo-pick-text">
+          <strong>Фото профиля</strong>
+          <span id="photo-hint">Нажмите на кружок, чтобы выбрать фото</span>
+        </div>
+        <button class="photo-pick-clear" type="button" id="photo-clear" aria-label="Убрать фото" hidden>
+          <svg class="ico"><use href="#i-close"></use></svg>
+        </button>
+        <input type="file" id="photo-file" accept="image/*" hidden>
+      </div>
+      <label class="field" id="field-name" hidden>
+        <input id="in-name" type="text" placeholder="Имя" autocomplete="name">
+      </label>
+      <label class="field" id="field-username" hidden>
+        <input id="in-username" type="text" placeholder="Username (@user)" autocomplete="username" maxlength="20">
+      </label>
+      <label class="field" id="field-phone" hidden>
+        <input id="in-phone" type="tel" placeholder="Телефон" autocomplete="tel" maxlength="20">
+      </label>
+      <label class="field">
+        <input id="in-email" type="email" placeholder="Почта или телефон" autocomplete="username" spellcheck="false">
+      </label>
+      <label class="field">
+        <input id="in-pass" type="password" placeholder="Пароль" autocomplete="current-password">
+        <button class="field-trailing" type="button" id="toggle-pass" aria-label="Показать пароль">
+          <svg class="ico"><use href="#i-eye"></use></svg>
+        </button>
+      </label>
+      <button class="btn btn-filled btn-block" id="auth-submit" type="submit">Войти</button>
+      <button class="btn btn-text btn-block auth-code" id="auth-code" type="button">
+        <svg class="ico"><use href="#i-qr"></use></svg>Войти по коду с другого устройства
+      </button>
+    </form>
+    <div class="auth-downloads">
+      <a class="btn btn-text" href="/api/download/arpi.apk" download="arpi.apk">
+        <svg class="ico"><use href="#i-download"></use></svg>APK
+      </a>
+      <a class="btn btn-text" href="/api/download/arpi.exe" download="arpi.exe">
+        <svg class="ico"><use href="#i-download"></use></svg>EXE
+      </a>
+    </div>
+
+    <div class="auth-promo">
+      <strong>Голосовые с живой волной, общая доска, темы от сообщества</strong>
+      <span>Вход по QR-коду без пароля с любого устройства</span>
+      <button class="btn btn-text btn-block" id="auth-invite" type="button">
+        <svg class="ico"><use href="#i-share"></use></svg>Рассказать друзьям
+      </button>
+    </div>
+
+    <button class="btn btn-text btn-block auth-support" id="auth-support" type="button">
+      <svg class="ico"><use href="#i-spark"></use></svg>Поддержка (ИИ)
+    </button>
+
+    <p class="auth-note" id="auth-note">Войдите, чтобы продолжить общение.</p>
+  </div>
+</section>
+
+<!-- ================= ПРИЛОЖЕНИЕ ================= -->
+<div class="app" id="app" hidden>
+  <nav class="rail">
+    <div class="rail-logo home-mark" title="ARPI">
+      <svg class="ico"><use href="#i-home"></use></svg>
+      <span class="snow-layer" aria-hidden="true">
+        <i style="--sx:12%; --sd:0s;   --du:2.4s"></i>
+        <i style="--sx:30%; --sd:.7s;  --du:3.1s"></i>
+        <i style="--sx:48%; --sd:1.4s; --du:2.1s"></i>
+        <i style="--sx:65%; --sd:.3s;  --du:2.8s"></i>
+        <i style="--sx:82%; --sd:1.9s; --du:2.5s"></i>
+        <i style="--sx:22%; --sd:1.1s; --du:3.4s"></i>
+        <i style="--sx:57%; --sd:.5s;  --du:2.2s"></i>
+        <i style="--sx:74%; --sd:1.6s; --du:3.0s"></i>
+      </span>
+    </div>
+    <button class="rail-item is-active" data-view="home" title="Главная">
+      <svg class="ico"><use href="#i-home"></use></svg><span>Главная</span>
+    </button>
+    <button class="rail-item" data-view="chats" title="Чаты">
+      <svg class="ico"><use href="#i-chat"></use></svg><span>Чаты</span>
+    </button>
+    <button class="rail-item" data-view="channels" title="Каналы">
+      <svg class="ico"><use href="#i-channel"></use></svg><span>Каналы</span>
+    </button>
+    <button class="rail-item rail-shorts" data-view="shorts" title="Shorts">
+      <svg class="ico"><use href="#i-play"></use></svg><span>Shorts</span>
+    </button>
+    <div class="rail-spacer"></div>
+    <button class="rail-item" data-view="profile" title="Профиль">
+      <span class="avatar avatar-sm" id="rail-avatar">?</span><span>Профиль</span>
+    </button>
+  </nav>
+
+  <aside class="list-pane" id="list-pane">
+    <header class="pane-head">
+      <div>
+        <h2 id="list-title">Чаты</h2>
+        <p id="list-sub">Личные переписки</p>
+      </div>
+      <div class="pane-head-actions">
+        <button class="icon-btn" id="btn-new-group" title="Новая закрытая группа">
+          <svg class="ico"><use href="#i-people"></use></svg>
+        </button>
+        <button class="icon-btn" id="btn-new" title="Создать">
+          <svg class="ico"><use href="#i-add"></use></svg>
+        </button>
+      </div>
+    </header>
+    <div class="search">
+      <svg class="ico"><use href="#i-search"></use></svg>
+      <input id="list-search" type="search" placeholder="Поиск" autocomplete="off" enterkeyhint="search" inputmode="search">
+    </div>
+    <div class="chat-filters" id="chat-filters" hidden>
+      <button class="chat-filter is-active" type="button" data-filter="all">Все чаты</button>
+      <button class="chat-filter" type="button" data-filter="unread">Новые</button>
+      <button class="chat-filter" type="button" data-filter="dm">Личные</button>
+      <button class="chat-filter" type="button" data-filter="groups">Группы</button>
+      <button class="chat-filter" type="button" data-filter="channels">Каналы</button>
+    </div>
+    <div class="feed-stories" id="feed-stories" hidden></div>
+    <div class="post-creator" id="post-creator" hidden>
+      <textarea id="post-text" class="post-input" rows="2" placeholder="Текст поста…" maxlength="1000"></textarea>
+      <div class="post-creator-actions">
+        <button class="btn btn-text" id="post-image-btn" type="button">
+          <svg class="ico"><use href="#i-image"></use></svg>Фото
+        </button>
+        <span class="post-image-name" id="post-image-name" hidden></span>
+        <span class="spacer"></span>
+        <button class="btn btn-filled" id="post-send" type="button">Опубликовать</button>
+      </div>
+      <input id="post-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    </div>
+    <div class="list" id="list"></div>
+    <button class="inbox-pill" id="inbox-pill" type="button" hidden>
+      <svg class="ico"><use href="#i-chat"></use></svg>
+      <span>Входящие</span><b id="inbox-count">0</b>
+    </button>
+  </aside>
+
+  <main class="chat-pane" id="chat-pane">
+    <div class="chat-empty" id="chat-empty">
+      <div class="chat-empty-mark">A</div>
+      <h2>Выберите чат</h2>
+      <p>Откройте личную переписку или канал слева,<br>либо создайте новый.</p>
+    </div>
+
+    <section class="chat" id="chat" hidden>
+      <header class="chat-head">
+        <button class="icon-btn only-mobile" id="btn-back" title="Назад">
+          <svg class="ico"><use href="#i-back"></use></svg>
+        </button>
+        <div class="avatar" id="chat-avatar">?</div>
+        <div class="chat-title">
+          <h3 id="chat-name">—</h3>
+          <p id="chat-sub"></p>
+        </div>
+        <div class="chat-actions" id="chat-actions"></div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="reply-bar" id="reply-bar" hidden></div>
+      <div class="composer" id="composer">
+        <button class="icon-btn composer-ico" id="btn-attach" title="Прикрепить файл" type="button">
+          <svg class="ico"><use href="#i-file"></use></svg>
+        </button>
+        <button class="icon-btn composer-ico" id="btn-sticker" title="Стикеры" type="button">
+          <svg class="ico"><use href="#i-sticker"></use></svg>
+        </button>
+        <div class="composer-field">
+          <textarea id="msg-input" rows="1" placeholder="Сообщение" maxlength="4000"></textarea>
+        </div>
+        <button class="icon-btn composer-ico" id="btn-emoji" title="Эмодзи" type="button">
+          <svg class="ico"><use href="#i-emoji"></use></svg>
+        </button>
+        <button class="icon-btn composer-ico" id="btn-camera" title="Фото" type="button">
+          <svg class="ico"><use href="#i-camera"></use></svg>
+        </button>
+        <button class="icon-btn composer-ico" id="btn-voice" title="Голосовое сообщение" type="button">
+          <svg class="ico"><use href="#i-mic"></use></svg>
+        </button>
+        <button class="send-btn" id="btn-send" title="Отправить">
+          <svg class="ico"><use href="#i-send"></use></svg>
+        </button>
+        <input id="attach-file" type="file" hidden>
+        <div class="attach-chip" id="attach-chip" hidden>
+          <span id="attach-chip-name"></span>
+          <button class="icon-btn chip-remove" id="attach-clear" type="button" title="Убрать файл">
+            <svg class="ico"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="voice-rec" id="voice-rec" hidden>
+          <button class="voice-trash" id="voice-cancel" type="button" title="Отменить запись" aria-label="Отменить запись">
+            <svg class="ico"><use href="#i-trash"></use></svg>
+          </button>
+          <div class="voice-live">
+            <canvas class="voice-viz" id="voice-viz" width="168" height="30" aria-hidden="true"></canvas>
+            <span class="voice-label" id="voice-label">голосовой ввод…</span>
+          </div>
+          <span class="voice-time" id="voice-time">0:00</span>
+          <button class="voice-ctrl" id="voice-pause" type="button" title="Пауза" aria-label="Пауза">
+            <svg class="ico"><use href="#i-pause"></use></svg>
+          </button>
+          <button class="voice-send" id="voice-send" type="button" title="Отправить" aria-label="Отправить голосовое">
+            <svg class="ico"><use href="#i-send"></use></svg>
+          </button>
+        </div>
+        <div class="sticker-panel" id="sticker-panel" hidden>
+          <div class="sticker-tabs" id="sticker-tabs"></div>
+          <div class="sticker-grid" id="sticker-grid"></div>
+        </div>
+      </div>
+
+      <div class="composer-locked" id="composer-locked" hidden>
+        <span id="locked-text">Только владелец может писать в канал</span>
+        <button class="btn btn-tonal" id="btn-join" hidden>Подписаться</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= ДИАЛОГИ ================= -->
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="dialog-wrap" id="dlg-channel" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>Новый канал</h2>
+    <p class="dialog-sub">Канал — это лента сообщений. Писать в неё будете только вы.</p>
+    <label class="field"><input id="ch-name" type="text" placeholder=" " maxlength="60"><span>Название</span></label>
+    <label class="field"><input id="ch-about" type="text" placeholder=" " maxlength="200"><span>Описание</span></label>
+    <label class="row-switch">
+      <span><b>Публичный</b><br><small>Виден всем в разделе «Обзор»</small></span>
+      <input type="checkbox" id="ch-public" checked>
+    </label>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close>Отмена</button>
+      <button class="btn btn-filled" id="ch-create">Создать</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-user" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>Новый чат</h2>
+    <p class="dialog-sub">Найдите человека по имени или почте.</p>
+    <label class="field"><input id="user-search" type="text" placeholder=" " autocomplete="off"><span>Поиск</span></label>
+    <div class="user-list" id="user-list"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-tonal" id="user-new-group" type="button">
+        <svg class="ico"><use href="#i-people"></use></svg>Новая группа
+      </button>
+      <button class="btn btn-text" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-group" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>Новая закрытая группа</h2>
+    <p class="dialog-sub">В группу попадают только приглашённые. Все участники могут писать сообщения.</p>
+    <label class="field"><input id="grp-name" type="text" placeholder=" " maxlength="60"><span>Название группы</span></label>
+    <label class="field"><input id="grp-about" type="text" placeholder=" " maxlength="200"><span>Описание (необязательно)</span></label>
+    <div class="pick-head"><b>Кого добавить</b><span class="pick-count" id="grp-count">Выбрано: 0</span></div>
+    <div class="user-list" id="grp-users"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close>Отмена</button>
+      <button class="btn btn-filled" id="grp-create" type="button">Создать группу</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-group-members" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2 id="gm-title">Участники группы</h2>
+    <p class="dialog-sub" id="gm-sub">Закрытая группа</p>
+    <div class="member-chips" id="gm-chips"></div>
+    <div class="pick-head" id="gm-add-head"><b>Добавить людей</b><span class="pick-count">Нажмите на человека</span></div>
+    <div class="user-list" id="gm-users"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-text btn-danger" id="gm-leave" type="button">Выйти из группы</button>
+      <button class="btn btn-filled" data-close type="button">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-profile" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <div class="profile-head">
+      <div class="avatar avatar-lg" id="prof-avatar">?</div>
+      <div>
+        <h2 id="prof-name">—</h2>
+        <p id="prof-email" class="muted"></p>
+      </div>
+    </div>
+    <div class="profile-status" id="prof-status"></div>
+    <div class="profile-status" id="prof-bio"></div>
+    <div class="profile-actions">
+      <button class="btn btn-tonal" id="btn-open-settings">
+        <svg class="ico"><use href="#i-edit"></use></svg>Изменить профиль
+      </button>
+      <button class="btn btn-tonal" id="btn-verify">Подтвердить почту</button>
+      <button class="btn btn-text btn-danger" id="btn-logout">
+        <svg class="ico"><use href="#i-logout"></use></svg>Выйти
+      </button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-public-profile" hidden>
+  <div class="dialog dialog-public-profile" role="dialog" aria-modal="true" aria-labelledby="public-prof-name">
+    <div class="public-prof-top">
+      <div class="avatar avatar-xl" id="public-prof-avatar">?</div>
+      <div class="public-prof-heading">
+        <h2 id="public-prof-name">Профиль</h2>
+        <p id="public-prof-username" class="muted"></p>
+      </div>
+    </div>
+    <div class="public-prof-presence" id="public-prof-presence"></div>
+    <p class="public-prof-bio" id="public-prof-bio"></p>
+    <p class="public-prof-date muted" id="public-prof-date"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+      <button class="btn btn-filled" id="public-prof-message" type="button"><svg class="ico"><use href="#i-chat"></use></svg>Написать</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-settings" hidden>
+  <div class="dialog dialog-settings" role="dialog" aria-modal="true">
+    <div class="profile-head" style="margin-bottom:6px">
+      <div>
+        <h2>Изменить профиль</h2>
+        <p class="dialog-sub" style="margin:4px 0 0">Фото, имя и контакты</p>
+      </div>
+    </div>
+
+    <section class="settings-section">
+      <div class="avatar-editor">
+        <div class="avatar" id="set-avatar">?</div>
+        <div class="avatar-editor-actions">
+          <label class="btn btn-tonal">
+            <svg class="ico"><use href="#i-image"></use></svg>Выбрать фото
+            <input id="set-avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          </label>
+          <button class="btn btn-text btn-danger" id="set-avatar-clear" type="button">Удалить фото</button>
+          <small>PNG, JPEG, WebP или GIF. Фото уменьшается до 256×256.</small>
+        </div>
+      </div>
+      <label class="field"><input id="set-name" type="text" placeholder=" " maxlength="40"><span>Имя</span></label>
+      <label class="field"><input id="set-username" type="text" placeholder=" " maxlength="20"><span>Username (@user)</span></label>
+      <label class="field"><input id="set-phone" type="tel" placeholder=" " maxlength="20"><span>Телефон</span></label>
+      <label class="field"><input id="set-bio" type="text" placeholder=" " maxlength="200"><span>О себе</span></label>
+      <label class="field"><input id="set-mood" type="text" placeholder=" " maxlength="60"><span>Статус-настроение (Занят, Играю…)</span></label>
+    </section>
+
+    <section class="settings-section icon-section">
+      <div class="settings-label">
+        <b>Иконка аватара</b>
+        <small>Вместо букв — как на фото. Выберите свой знак.</small>
+      </div>
+      <div class="icon-grid" id="icon-grid"></div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-label">
+        <b>Оформление аватара</b>
+        <small>Круглые аватарки с рамкой — как в Discord Decorations.</small>
+      </div>
+      <div class="frame-grid" id="frame-grid"></div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-label">
+        <b>Шрифт и размер</b>
+        <small>Работает и на телефоне. Размер текста меняется сразу.</small>
+      </div>
+      <div class="font-chips" id="font-chips">
+        <button class="font-chip" type="button" data-font="system">Системный</button>
+        <button class="font-chip" type="button" data-font="round">Округлый</button>
+        <button class="font-chip" type="button" data-font="classic">Классический</button>
+        <button class="font-chip" type="button" data-font="mono">Моно</button>
+      </div>
+      <label class="font-range">
+        <span>Размер текста</span>
+        <input id="font-size" type="range" min="85" max="130" step="5" value="100">
+        <b id="font-size-val">100%</b>
+      </label>
+    </section>
+
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close>Закрыть</button>
+      <button class="btn btn-filled" id="set-save">Сохранить профиль</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-support" hidden>
+  <div class="dialog dialog-support" role="dialog" aria-modal="true" aria-label="Поддержка">
+    <div class="support-head">
+      <div class="support-bot" aria-hidden="true">
+        <svg class="ico"><use href="#i-spark"></use></svg>
+      </div>
+      <div class="support-title">
+        <h2>Поддержка</h2>
+        <p>ИИ-помощник · отвечает сразу</p>
+      </div>
+      <button class="icon-btn" type="button" data-close title="Закрыть" aria-label="Закрыть">
+        <svg class="ico"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="support-log" id="support-log" aria-live="polite"></div>
+    <form class="support-form" id="support-form">
+      <textarea id="support-input" rows="1" maxlength="500" placeholder="Опишите проблему…"></textarea>
+      <button class="icon-btn support-send" id="support-send" type="submit" title="Отправить" aria-label="Отправить">
+        <svg class="ico"><use href="#i-send"></use></svg>
+      </button>
+    </form>
+    <div class="support-team" id="support-team">
+      <span>Могут ответить:</span>
+      <button class="chip" type="button" data-agent="Алексей">Алексей</button>
+      <button class="chip" type="button" data-agent="Ирина">Ирина</button>
+      <button class="chip" type="button" data-agent="Коч братан">Коч братан</button>
+      <button class="chip" type="button" data-agent="Егор">Егор</button>
+    </div>
+    <div class="support-foot">
+      <span>Нужен человек?</span>
+      <a class="support-mail" href="mailto:vmihavoron@gmail.com">vmihavoron@gmail.com</a>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-usernames" hidden>
+  <div class="dialog dialog-uname" role="dialog" aria-modal="true" aria-label="Маркет @ников">
+    <h2>Маркет @ников</h2>
+    <p class="dialog-sub">Продайте свой @username или купите чужой. Оплата с баланса ARPI Pay, комиссия сервиса 10%.</p>
+
+    <div class="uname-mine">
+      <span>Мой @ник</span>
+      <b id="uname-mine">—</b>
+    </div>
+
+    <button class="btn btn-tonal btn-block" id="uname-sell-open" type="button">Продать свой @ник</button>
+    <form class="wallet-form" id="uname-sell-form" hidden>
+      <div class="amount-chips" id="uname-chips">
+        <button class="amount-chip" type="button" data-amount="300">300 ₽</button>
+        <button class="amount-chip" type="button" data-amount="500">500 ₽</button>
+        <button class="amount-chip" type="button" data-amount="1000">1 000 ₽</button>
+        <button class="amount-chip" type="button" data-amount="3000">3 000 ₽</button>
+      </div>
+      <label class="field">
+        <input id="uname-price" inputmode="numeric" maxlength="6" placeholder=" ">
+        <span>Цена, ₽</span>
+      </label>
+      <p class="wallet-note">Цена от 100 до 100 000 ₽. Пока @ник на продаже, он остаётся у вас. После покупки он перейдёт покупателю, а вы получите 90% суммы.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-text" type="button" id="uname-sell-cancel">Отмена</button>
+        <button class="btn btn-filled" id="uname-sell-submit" type="submit">Выставить</button>
+      </div>
+    </form>
+
+    <div class="uname-list" id="uname-list"></div>
+    <div class="wallet-history" id="uname-history"></div>
+
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-homework" hidden>
+  <div class="dialog dialog-homework" role="dialog" aria-modal="true" aria-label="Домашка">
+    <h2>Домашка 5Д</h2>
+    <p class="dialog-sub">Общий список класса: добавлять и редактировать может каждый — изменения сразу видят все.</p>
+    <div class="hw-list" id="hw-list"></div>
+    <form class="hw-add" id="hw-form">
+      <label class="field">
+        <input id="hw-subject" maxlength="40" placeholder=" " autocomplete="off">
+        <span>Предмет</span>
+      </label>
+      <label class="field">
+        <input id="hw-task" maxlength="200" placeholder=" " autocomplete="off">
+        <span>Что задали</span>
+      </label>
+      <button class="btn btn-filled" type="submit">Добавить</button>
+    </form>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-hw-edit" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Изменить задание">
+    <h2>Изменить задание</h2>
+    <p class="dialog-sub">Домашка общая — сохраните, и изменения увидят все.</p>
+    <label class="field">
+      <input id="hwe-subject" maxlength="60" placeholder=" " autocomplete="off">
+      <span>Предмет</span>
+    </label>
+    <label class="field">
+      <input id="hwe-task" maxlength="300" placeholder=" " autocomplete="off">
+      <span>Что задали</span>
+    </label>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Отмена</button>
+      <button class="btn btn-filled" id="hwe-save" type="button">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-premium" hidden>
+  <div class="dialog dialog-premium" role="dialog" aria-modal="true" aria-label="Премиум подписка">
+    <div class="premium-hero">
+      <span class="premium-house"><svg class="ico"><use href="#i-premium-house"></use></svg></span>
+      <div>
+        <h2>Премиум подписка</h2>
+        <p class="dialog-sub">Радужный домик, звёздочка у имени и поддержка ARPI.</p>
+      </div>
+    </div>
+    <p class="premium-status" id="premium-status">Проверяем статус…</p>
+    <div class="premium-benefits">
+      <span><svg class="ico"><use href="#i-premium-house"></use></svg>Радужный домик в профиле</span>
+      <span><svg class="ico"><use href="#i-star"></use></svg>Анимированные рамки: лиса, ворон, дракон, кот и GIF</span>
+      <span><svg class="ico"><use href="#i-star"></use></svg>Светящийся анимированный ник и любой значок</span>
+      <span>💜 Помощь проекту и новые функции</span>
+    </div>
+    <a class="btn btn-filled btn-block" id="premium-buy" href="https://pay.cloudtips.ru/p/95e6ecd1" target="_blank" rel="noopener">Оформить VIP за 199 ₽</a>
+    <a class="btn btn-text btn-block" href="https://pay.cloudtips.ru/p/95e6ecd1" target="_blank" rel="noopener">Поддержать проект на CloudTips</a>
+    <button class="btn btn-tonal btn-block" id="premium-vip-open" type="button">VIP-оформление</button>
+    <p class="premium-hint">Донат на карту <b>2200 7012 3479 5604</b> или по кнопке выше. После доната владелец пришлёт секретный код — введите его здесь, и премиум включится сразу.</p>
+    <label class="field">
+      <input id="premium-code" maxlength="24" placeholder=" " autocomplete="off" spellcheck="false">
+      <span>Секретный код</span>
+    </label>
+    <button class="btn btn-tonal btn-block" id="premium-redeem" type="button">Активировать код</button>
+    <div class="premium-owner" id="premium-owner" hidden>
+      <h3>Коды для донатов</h3>
+      <p class="premium-hint">Выдавайте по одному коду после подтверждённого доната. Код одноразовый.</p>
+      <div class="premium-codes" id="premium-codes"></div>
+      <button class="btn btn-tonal btn-block" id="premium-gen" type="button">Создать 5 кодов</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-vip" hidden>
+  <div class="dialog dialog-vip glass-panel" role="dialog" aria-modal="true" aria-label="VIP-оформление">
+    <div class="premium-hero">
+      <span class="premium-house"><svg class="ico"><use href="#i-star"></use></svg></span>
+      <div>
+        <h2>VIP-оформление</h2>
+        <p class="dialog-sub">Рамки, анимированный ник и значок — видно всем пользователям.</p>
+      </div>
+    </div>
+    <p class="premium-status" id="vip-status">Проверяем статус…</p>
+    <div class="vip-lock-hint" id="vip-lock-hint" hidden>
+      🔒 VIP-функции доступны с Premium. Оформите подписку на CloudTips — после оплаты введите код в разделе «Премиум подписка».
+    </div>
+
+    <section class="vip-section">
+      <div class="vip-section-title">Рамка аватара</div>
+      <div class="vip-grid" id="vip-frame-grid"></div>
+    </section>
+
+    <section class="vip-section">
+      <div class="vip-section-title">Анимированный ник</div>
+      <div class="vip-chips" id="vip-nick-chips"></div>
+    </section>
+
+    <section class="vip-section">
+      <div class="vip-section-title">Значок у имени</div>
+      <div class="vip-grid vip-badges" id="vip-badge-grid"></div>
+      <p class="premium-hint">Золотой слиток — по умолчанию. Нажмите на значок, чтобы увидеть подсказку.</p>
+    </section>
+
+    <section class="vip-section">
+      <div class="vip-section-title">GIF-рамки</div>
+      <div class="vip-grid" id="vip-gif-grid"></div>
+      <label class="field"><input id="vip-frame-gif-url" type="url" placeholder=" " autocomplete="off"><span>Своя GIF-рамка (https-ссылка)</span></label>
+      <label class="field"><input id="vip-badge-gif-url" type="url" placeholder=" " autocomplete="off"><span>Свой GIF-значок (https-ссылка)</span></label>
+    </section>
+
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+      <button class="btn btn-filled" id="vip-save" type="button">Сохранить VIP-оформление</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-games" hidden>
+  <div class="dialog dialog-games" role="dialog" aria-modal="true" aria-label="Игры">
+    <h2>Игры</h2>
+    <p class="dialog-sub">Мини-игры ARPI — работают без интернета.</p>
+    <div class="games-tabs" id="games-tabs">
+      <button class="gift-tab is-active" type="button" data-game="ttt">Крестики-нолики</button>
+      <button class="gift-tab" type="button" data-game="memory">Память</button>
+      <button class="gift-tab" type="button" data-game="reaction">Реакция</button>
+    </div>
+    <div class="game-pane" id="game-pane"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-theme20" hidden>
+  <div class="dialog dialog-theme20" role="dialog" aria-modal="true" aria-label="Стиль и иконки">
+    <h2>Стиль и иконки</h2>
+    <p class="dialog-sub">Палитра Material You, тема и форма иконок</p>
+    <div class="t20-section">
+      <div class="t20-section-title">Тема</div>
+      <div class="mode-switch" id="t20-modes"></div>
+    </div>
+    <div class="t20-section">
+      <div class="t20-section-title">Цветовая палитра</div>
+      <div class="t20-palettes" id="t20-palettes"></div>
+    </div>
+    <div class="t20-section">
+      <div class="t20-section-title">Фон приложения</div>
+      <div class="t20-wallpapers" id="t20-wallpapers"></div>
+    </div>
+    <div class="t20-section">
+      <div class="t20-section-title">Форма иконок</div>
+      <div class="t20-shapes" id="t20-shapes"></div>
+      <label class="t20-range">
+        <span>Скругление</span>
+        <input id="t20-radius" type="range" min="4" max="50" step="1" value="28">
+        <b id="t20-radius-val">28 px</b>
+      </label>
+    </div>
+    <div class="t20-preview" id="t20-preview" aria-hidden="true"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" id="t20-reset" type="button">Сбросить</button>
+      <button class="btn btn-tonal" id="t20-store" type="button">Магазин тем</button>
+      <button class="btn btn-filled" type="button" data-close>Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-themes" hidden>
+  <div class="dialog dialog-themes" role="dialog" aria-modal="true" aria-label="Магазин тем">
+    <h2>Магазин тем</h2>
+    <p class="dialog-sub">Темы сообщества ARPI. Примените одним нажатием или поделитесь своей.</p>
+    <div class="theme-list" id="theme-list"></div>
+    <div class="theme-publish">
+      <label class="field"><input id="theme-name" type="text" placeholder=" " maxlength="40"><span>Название вашей темы</span></label>
+      <button class="btn btn-tonal btn-block" id="theme-publish" type="button">Опубликовать текущий стиль</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-qr" hidden>
+  <div class="dialog dialog-qr" role="dialog" aria-modal="true" aria-label="Вход по QR-коду">
+    <h2>Вход по QR-коду</h2>
+    <p class="dialog-sub">Отсканируйте код на другом устройстве или введите код вручную. Код одноразовый и действует 10 минут.</p>
+    <div class="qr-box" id="qr-box">Генерируем…</div>
+    <code class="qr-token" id="qr-token">—</code>
+    <div class="qr-actions">
+      <button class="btn btn-tonal" id="qr-copy" type="button">Скопировать код</button>
+      <button class="btn btn-text" id="qr-new" type="button">Новый код</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-code" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Вход по коду">
+    <h2>Вход по коду</h2>
+    <p class="dialog-sub">Введите код, который показан на другом устройстве. Код действует 10 минут.</p>
+    <label class="field"><input id="code-input" type="text" placeholder=" " autocomplete="one-time-code" spellcheck="false"><span>Код входа</span></label>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Отмена</button>
+      <button class="btn btn-filled" id="code-submit" type="button">Войти</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-board" hidden>
+  <div class="dialog dialog-board" role="dialog" aria-modal="true" aria-label="Общая доска">
+    <h2>Общая доска</h2>
+    <p class="dialog-sub" id="board-sub">Рисуйте вместе — изменения видят все участники чата.</p>
+    <div class="board-tools">
+      <input type="color" id="board-color" value="#d0bcff" title="Цвет">
+      <input type="range" id="board-size" min="2" max="24" step="1" value="5" title="Толщина">
+      <button class="btn btn-text btn-sm" id="board-meme" type="button">Мем</button>
+      <button class="btn btn-text btn-sm" id="board-clear" type="button">Очистить</button>
+      <span class="board-status" id="board-status"></span>
+    </div>
+    <canvas id="board-canvas" width="660" height="430"></canvas>
+    <input id="board-meme-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-invite" hidden>
+  <div class="dialog dialog-invite" role="dialog" aria-modal="true" aria-label="Реклама ARPI">
+    <h2>Реклама ARPI</h2>
+    <p class="dialog-sub">Пригласите друзей: отправьте ссылку, текст для поста или покажите QR-код.</p>
+    <div class="invite-qr" id="invite-qr"></div>
+    <label class="field"><input id="invite-link" type="text" readonly placeholder=" "><span>Ссылка-приглашение</span></label>
+    <p class="invite-ad" id="invite-ad"></p>
+    <div class="invite-actions">
+      <button class="btn btn-tonal" id="invite-copy" type="button"><svg class="ico"><use href="#i-copy"></use></svg>Ссылка</button>
+      <button class="btn btn-tonal" id="invite-ad-copy" type="button"><svg class="ico"><use href="#i-edit"></use></svg>Текст</button>
+      <button class="btn btn-tonal" id="invite-tg" type="button">Telegram</button>
+      <button class="btn btn-tonal" id="invite-wa" type="button">WhatsApp</button>
+      <button class="btn btn-tonal" id="invite-vk" type="button">VK</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-post" hidden>
+  <div class="dialog dialog-post" role="dialog" aria-modal="true" aria-label="Комментарии">
+    <h2 id="post-dlg-title">Комментарии</h2>
+    <p class="dialog-sub" id="post-dlg-sub"></p>
+    <div class="post-dlg-head" id="post-dlg-head"></div>
+    <div class="post-comments" id="post-comments-list"></div>
+    <form class="post-comment-form" id="post-comment-form">
+      <input id="post-comment-input" maxlength="500" placeholder="Комментарий…" autocomplete="off">
+      <button class="send-btn" type="submit" aria-label="Отправить">
+        <svg class="ico"><use href="#i-send"></use></svg>
+      </button>
+    </form>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-delete" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Удаление аккаунта">
+    <h2>Удалить аккаунт?</h2>
+    <p class="dialog-sub">Это необратимо: пропадут профиль, чаты, каналы и посты. Введите пароль, чтобы подтвердить.</p>
+    <label class="field">
+      <input id="delete-pass" type="password" placeholder=" " autocomplete="current-password">
+      <span>Пароль</span>
+    </label>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Отмена</button>
+      <button class="btn btn-filled btn-danger-filled" id="delete-confirm" type="button">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= РИСОВАЛКА ДЛЯ МЕМОВ ================= -->
+<div class="dialog-wrap" id="dlg-memepen" hidden>
+  <div class="dialog dialog-memepen" role="dialog" aria-modal="true" aria-label="Рисовалка">
+    <h2>Рисовалка</h2>
+    <p class="dialog-sub">Нарисуйте мем пальцем или мышью и сохраните его на общую доску.</p>
+    <canvas id="memepen-canvas" class="memepen-canvas" width="720" height="720"></canvas>
+    <div class="memepen-tools">
+      <input id="memepen-color" type="color" value="#111111" title="Цвет">
+      <input id="memepen-size" type="range" min="2" max="40" step="1" value="8" title="Толщина">
+      <button class="btn btn-text" id="memepen-clear" type="button">Очистить</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Отмена</button>
+      <button class="btn btn-filled" id="memepen-save" type="button">На доску</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ПРОФИЛЬ (как в Material You) ================= -->
+<div class="profile-screen" id="profile-screen" hidden>
+  <div class="pf-hero">
+    <div class="pf-hearts" aria-hidden="true"></div>
+    <div class="pf-hero-bar">
+      <button class="pf-icon-btn" id="pf-close" type="button" title="Назад" aria-label="Назад">
+        <svg class="ico"><use href="#i-back"></use></svg>
+      </button>
+      <button class="pf-icon-btn" id="pf-more" type="button" title="Ещё" aria-label="Ещё">
+        <svg class="ico"><use href="#i-more"></use></svg>
+      </button>
+    </div>
+    <div class="pf-avatar-wrap">
+      <div class="avatar avatar-xl" id="pf-avatar">?</div>
+      <label class="pf-avatar-btn" title="Сменить фото">
+        <svg class="ico"><use href="#i-camera"></use></svg>
+        <input id="pf-avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      </label>
+    </div>
+    <h2 class="pf-name" id="pf-name">—</h2>
+    <p class="pf-sub" id="pf-sub"></p>
+    <div class="pf-quick">
+      <button class="pf-quick-btn" type="button" data-q="call">
+        <svg class="ico"><use href="#i-phone"></use></svg><span>Звонок</span>
+      </button>
+      <button class="pf-quick-btn" type="button" data-q="video">
+        <svg class="ico"><use href="#i-video"></use></svg><span>Видео</span>
+      </button>
+      <button class="pf-quick-btn" type="button" data-q="mute">
+        <svg class="ico"><use href="#i-bell"></use></svg><span>Без звука</span>
+      </button>
+      <button class="pf-quick-btn" type="button" data-q="search">
+        <svg class="ico"><use href="#i-search"></use></svg><span>Поиск</span>
+      </button>
+      <button class="pf-quick-btn" type="button" data-q="more">
+        <svg class="ico"><use href="#i-more"></use></svg><span>Ещё</span>
+      </button>
+    </div>
+    <div class="pf-music">
+      <svg class="ico"><use href="#i-play"></use></svg>
+      <span>ARPI · Material You</span>
+      <small>3.0</small>
+    </div>
+    <button class="pf-edit" id="pf-edit" type="button">Изменить</button>
+  </div>
+
+  <div class="pf-body">
+    <div class="pf-cards">
+      <div class="pf-card">
+        <span>Телефон</span>
+        <b id="pf-phone">—</b>
+      </div>
+      <div class="pf-card">
+        <span>@ник</span>
+        <b id="pf-username">—</b>
+      </div>
+      <div class="pf-card">
+        <span>О себе</span>
+        <b id="pf-bio">—</b>
+      </div>
+    </div>
+
+    <section class="pf-memes" id="pf-memes-section">
+      <div class="pf-memes-head">
+        <div>
+          <h3>😂 Мем-доска</h3>
+          <small>Общая стена мемов ARPI — загружают все</small>
+        </div>
+        <div class="pf-memes-actions">
+          <button class="btn btn-tonal" id="pf-meme-upload" type="button">
+            <svg class="ico"><use href="#i-image"></use></svg>Загрузить
+          </button>
+          <button class="btn btn-tonal" id="pf-meme-draw" type="button">
+            <svg class="ico"><use href="#i-spark"></use></svg>Нарисовать
+          </button>
+          <input id="pf-meme-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div>
+      </div>
+      <div class="meme-grid" id="pf-meme-grid"></div>
+      <p class="meme-empty" id="pf-meme-empty">Пока пусто. Загрузите первый мем!</p>
+      <button class="btn btn-tonal meme-more" id="pf-meme-more" type="button" hidden>Показать ещё</button>
+    </section>
+
+    <div class="pf-gifts-section" id="pf-gifts-section" hidden>
+      <h3 style="font-size: calc(16px * var(--font-scale, 1)); font-weight: 700; margin: 20px 0 10px; color: var(--on-surface);">🎁 Подарки</h3>
+      <div class="profile-gifts" id="pf-gifts"></div>
+    </div>
+        <nav class="pf-group">
+      <button class="pf-row" type="button" data-pf="wallet">
+        <span class="pf-ico" style="--pf:#3f6ff5"><svg class="ico"><use href="#i-wallet"></use></svg></span>
+        <span class="pf-label">Кошелёк</span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="admin" id="pf-admin-row" hidden>
+        <span class="pf-ico" style="--pf:#1f8a4c"><svg class="ico"><use href="#i-settings"></use></svg></span>
+        <span class="pf-label">Админ-панель<small>Только для владельца ARPI</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="premium">
+        <span class="pf-ico pf-ico-rainbow"><svg class="ico"><use href="#i-premium-house"></use></svg></span>
+        <span class="pf-label">Премиум подписка<small>VIP-рамки, ник и значок · CloudTips</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="vip">
+        <span class="pf-ico" style="--pf:#f0a020"><svg class="ico"><use href="#i-star"></use></svg></span>
+        <span class="pf-label">VIP-оформление<small id="pf-vip-sub">Рамки, анимированный ник и значок</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="gifts">
+        <span class="pf-ico" style="--pf:#e1548b"><svg class="ico"><use href="#i-gift"></use></svg></span>
+        <span class="pf-label">Подарки<small>Платные подарки ARPI</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="stories">
+        <span class="pf-ico" style="--pf:#ef4b6b"><svg class="ico"><use href="#i-story"></use></svg></span>
+        <span class="pf-label">Мои истории</span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="usernames">
+        <span class="pf-ico" style="--pf:#6750a4"><svg class="ico"><use href="#i-verified"></use></svg></span>
+        <span class="pf-label">Маркет @ников<small>Продать или купить @username</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+    </nav>
+
+    <nav class="pf-group">
+      <button class="pf-row" type="button" data-pf="homework">
+        <span class="pf-ico" style="--pf:#2e7d32"><svg class="ico"><use href="#i-file"></use></svg></span>
+        <span class="pf-label">Домашка<small>Задания по предметам · 5Д</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="games">
+        <span class="pf-ico" style="--pf:#c2410c"><svg class="ico"><use href="#i-spark"></use></svg></span>
+        <span class="pf-label">Игры<small>Крестики-нолики, память, реакция</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+    </nav>
+
+    <nav class="pf-group">
+      <button class="pf-row" type="button" data-pf="saved">
+        <span class="pf-ico" style="--pf:#3d8bff"><svg class="ico"><use href="#i-saved"></use></svg></span>
+        <span class="pf-label">Избранное<small>Личный чат с собой: ссылки и мысли</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="calls">
+        <span class="pf-ico" style="--pf:#1fb86a"><svg class="ico"><use href="#i-phone"></use></svg></span>
+        <span class="pf-label">Недавние звонки</span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="devices">
+        <span class="pf-ico" style="--pf:#f2910d"><svg class="ico"><use href="#i-devices"></use></svg></span>
+        <span class="pf-label">Устройства</span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="qr">
+        <span class="pf-ico" style="--pf:#0f9d58"><svg class="ico"><use href="#i-qr"></use></svg></span>
+        <span class="pf-label">Вход по QR-коду<small>Без пароля с другого устройства</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="invite">
+        <span class="pf-ico" style="--pf:#e8710a"><svg class="ico"><use href="#i-share"></use></svg></span>
+        <span class="pf-label">Реклама ARPI<small>Ссылка, QR и текст для друзей</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="folders">
+        <span class="pf-ico" style="--pf:#0fa3b1"><svg class="ico"><use href="#i-folders"></use></svg></span>
+        <span class="pf-label">Папки чатов</span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+    </nav>
+
+    <nav class="pf-group">
+      <button class="pf-row" type="button" data-pf="notify">
+        <span class="pf-ico" style="--pf:#e15a8a"><svg class="ico"><use href="#i-bell"></use></svg></span>
+        <span class="pf-label">Уведомления<small id="pf-notify-sub">Звук и вибрация</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="theme">
+        <span class="pf-ico" style="--pf:#8b5cf6"><svg class="ico"><use href="#i-spark"></use></svg></span>
+        <span class="pf-label">Оформление<small id="pf-theme-sub">Тёмная тема</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="theme20">
+        <span class="pf-ico" style="--pf:#0f9d58"><svg class="ico"><use href="#i-edit"></use></svg></span>
+        <span class="pf-label">Стиль и иконки<small>Палитры и форма иконок</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="whatsnew">
+        <span class="pf-ico" style="--pf:#e8710a"><svg class="ico"><use href="#i-play"></use></svg></span>
+        <span class="pf-label">Что нового<small>Видео обо всех изменениях</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="app">
+        <span class="pf-ico" style="--pf:#0f9d58"><svg class="ico"><use href="#i-download"></use></svg></span>
+        <span class="pf-label">Приложение<small>Android и Windows</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="pf-row" type="button" data-pf="support">
+        <span class="pf-ico" style="--pf:#6750a4"><svg class="ico"><use href="#i-mail"></use></svg></span>
+        <span class="pf-label">Поддержка<small>ИИ-помощник · vmihavoron@gmail.com</small></span>
+        <svg class="ico pf-chevron"><use href="#i-chevron"></use></svg>
+      </button>
+    </nav>
+
+    <nav class="pf-group">
+      <button class="pf-row" type="button" data-pf="logout">
+        <span class="pf-ico" style="--pf:#d93025"><svg class="ico"><use href="#i-logout"></use></svg></span>
+        <span class="pf-label">Выйти из аккаунта</span>
+      </button>
+    </nav>
+    <button class="pf-danger" type="button" data-pf="delete">Удалить аккаунт</button>
+    <p class="pf-version">ARPI · версия 3.0</p>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-short" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Новое Shorts">
+    <h2>Новое Shorts</h2>
+    <p class="dialog-sub">Вертикальное видео до ~60 секунд. Посмотрите предпросмотр и выберите, кто увидит видео.</p>
+    <div class="short-preview-box">
+      <video class="short-preview" id="short-preview" controls playsinline></video>
+      <button class="short-preview-sound" id="short-preview-sound" type="button" aria-label="Включить звук" title="Звук">
+        <svg class="ico"><use href="#i-volume-off"></use></svg>
+      </button>
+    </div>
+    <div class="short-preview-meta" id="short-preview-meta"></div>
+    <label class="short-field">
+      <span>Кто увидит видео</span>
+      <select id="short-audience">
+        <option value="public">Все пользователи</option>
+        <option value="contacts">Только мои контакты</option>
+        <option value="private">Только я</option>
+      </select>
+    </label>
+    <label class="field"><input id="short-caption" maxlength="300" placeholder=" "><span>Подпись к видео</span></label>
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Отмена</button>
+      <button class="btn btn-filled" id="short-publish" type="button">Опубликовать</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-whatsnew" hidden>
+  <div class="dialog dialog-video" role="dialog" aria-modal="true" aria-label="Что нового">
+    <h2>Что нового в ARPI 3.0</h2>
+    <p class="dialog-sub">10 анимированных VIP-рамок и скрытый режим «ТАЙНА ЖЕЛАНИЙ». Короткий обзор за 30 секунд.</p>
+    <div class="wn-film" id="wn-film">
+      <video class="whatsnew-video" id="whatsnew-video" controls playsinline preload="none"
+             poster="whats-new-poster-30.jpg?v=33">
+        <source src="arpi-whats-new-30.mp4?v=33" type="video/mp4">
+      </video>
+      <div class="wn-film-overlay" aria-hidden="true">
+        <div class="wn-film-brand">ARPI <span>3.0</span></div>
+        <div class="wn-film-cards">
+          <article><small>НОВЫЕ РАМКИ</small><b>10 анимированных VIP-рамок</b><span>Дельфин, лиса, ворон, дракон, кот, сова, волк, феникс, единорог, снежинка.</span></article>
+          <article><small>СЕКРЕТНЫЙ РЕЖИМ</small><b>«ТАЙНА ЖЕЛАНИЙ»</b><span>Удерживайте логотип ARPI — 5 этапов и 5 скрытых кодов.</span></article>
+          <article><small>НАГРАДА</small><b>Значок «Ёлка на золоте»</b><span>Выдаётся в админ-панели, после чего игра исчезает.</span></article>
+        </div>
+        <div class="wn-film-footer">Общайся. Создавай. Будь на связи.</div>
+      </div>
+    </div>
+    <div class="video-tools">
+      <div class="video-speeds" role="group" aria-label="Скорость воспроизведения">
+        <button class="chip is-active" type="button" data-speed="1">1×</button>
+        <button class="chip" type="button" data-speed="1.5">1.5×</button>
+        <button class="chip" type="button" data-speed="2">2×</button>
+      </div>
+      <button class="chip" type="button" id="wn-mute" aria-pressed="false">
+        <svg class="ico"><use href="#i-mic"></use></svg>Звук
+      </button>
+      <button class="chip" type="button" id="wn-full">
+        <svg class="ico"><use href="#i-video"></use></svg>Во весь экран
+      </button>
+    </div>
+    <div class="shot-grid" id="shot-grid">
+      <button class="shot" type="button" data-shot="screens/auth.jpg" data-title="Регистрация по фото">
+        <img src="screens/auth.jpg?v=33" alt="Регистрация по фото" loading="lazy">
+        <span>Регистрация по фото</span>
+      </button>
+      <button class="shot" type="button" data-shot="screens/gifts.jpg" data-title="Подарки и оплата">
+        <img src="screens/gifts.jpg?v=33" alt="Подарки" loading="lazy">
+        <span>Подарки</span>
+      </button>
+      <button class="shot" type="button" data-shot="screens/shorts.jpg" data-title="Shorts">
+        <img src="screens/shorts.jpg?v=33" alt="Shorts" loading="lazy">
+        <span>Shorts</span>
+      </button>
+      <button class="shot" type="button" data-shot="screens/profile.jpg" data-title="Профиль в стиле Material You">
+        <img src="screens/profile.jpg?v=33" alt="Профиль" loading="lazy">
+        <span>Профиль</span>
+      </button>
+      <button class="shot" type="button" data-shot="screens/chats.jpg" data-title="Чаты и звонки">
+        <img src="screens/chats.jpg?v=33" alt="Чаты" loading="lazy">
+        <span>Чаты</span>
+      </button>
+      <button class="shot" type="button" data-shot="screens/home.jpg" data-title="Главная — лента ARPI">
+        <img src="screens/home.jpg?v=33" alt="Главная" loading="lazy">
+        <span>Главная</span>
+      </button>
+    </div>
+    <div class="whatsnew-list">
+      <span>🎞 10 анимированных VIP-рамок: дельфин, лиса, ворон, дракон, кот, сова, волк, феникс, единорог, снежинка</span>
+      <span>🔒 Рамки доступны с Premium — замок и подсказка в выборе</span>
+      <span>✨ Секретный режим «ТАЙНА ЖЕЛАНИЙ»: удерживайте логотип ARPI</span>
+      <span>🎮 5 мини-игр: лишний символ, эхо искр, двери, пары памяти, поймай искру</span>
+      <span>🔑 5 кодов у каждого игрока спрятаны вместо кнопок звонка, видео и сохранения</span>
+      <span>💬 Общий чат для прошедших 5 этапов и уведомления владельцу о вводе кода</span>
+      <span>🎄 Значок «Ёлка на золоте» в админ-панели — после выдачи игра полностью исчезает</span>
+      <span>🎨 17 цветовых схем: как в Telegram, для светлой и тёмной темы</span>
+      <span>😂 Мем-доска в профиле: общая стена, загружают все</span>
+      <span>✏️ Рисовалка: нарисуйте мем пальцем или мышью</span>
+      <span>🧊 Прозрачное стеклянное меню и профиль как на фото</span>
+      <span>💎 Премиум подписка: радужный домик за секретный код</span>
+      <span>🐞 Исправлен баг: строки в «Новом чате» больше не сжимаются</span>
+      <span>🔷 6 форм иконок и ползунок скругления</span>
+      <span>📝 Лента для всех: лайки, комментарии, истории и репост</span>
+      <span>📱 Ровно 5 вкладок на телефоне и плавный скролл чатов</span>
+      <span>🎙 Голосовые в WebM (Opus) — отправка в один тап</span>
+      <span>📚 Домашка 5Д: общий список, редактирует любой</span>
+      <span>🏷 Маркет @ников: продать и купить @username, комиссия 10%</span>
+      <span>🎮 Игры: крестики-нолики, память, реакция</span>
+      <span>👥 Поддержка: Алексей, Ирина, Коч братан и Егор</span>
+      <span>🍏 Приложение для iPhone: «На экран „Домой“» + офлайн</span>
+      <span>☎️ Вход по номеру телефона или почте</span>
+      <span>🛡 Только настоящие почты, блок перебора паролей, CSP и CSRF</span>
+      <span>💸 Вывод денег с ARPI Pay на карту и по СБП</span>
+      <span>🛍 Маркет подарков: продать свой и купить чужой</span>
+      <span>🌹 6 анимированных подарков: роза, мишка, сердце, корона, ракета, кристалл</span>
+      <span>📸 Регистрация с фото профиля и 10 рамок</span>
+      <span>🎬 Shorts, звонки без VPN, свайп «назад» по вкладкам</span>
+    </div>
+    <div class="dialog-actions">
+      <a class="btn btn-tonal" href="arpi-whats-new-30.mp4?v=33" download="ARPI_Что_нового_3.0.mp4">Скачать видео</a>
+      <button class="btn btn-filled" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-shot" hidden>
+  <div class="dialog dialog-shot" role="dialog" aria-modal="true" aria-label="Скриншот">
+    <div class="shot-view-head">
+      <h2 id="shot-title">Скриншот</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть">
+        <svg class="ico"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <img class="shot-view-img" id="shot-img" alt="Скриншот ARPI">
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-info" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2 id="info-title">Информация</h2>
+    <p class="dialog-sub" id="info-sub"></p>
+    <div class="info-body" id="info-body"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-app" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>Приложение ARPI</h2>
+    <p class="dialog-sub">ARPI 3.0: установи приложение на телефон и открывай его с отдельной иконки.</p>
+    <div class="app-install-note">
+      <b>Android — отдельное приложение</b>
+      <span>Скачай APK и установи его. Если Android спросит разрешение, разреши установку для этого браузера.</span>
+    </div>
+    <button class="btn btn-filled btn-block" id="app-install-pwa" type="button" hidden>Установить ARPI</button>
+    <p class="app-install-hint" id="app-install-hint" hidden></p>
+    <div class="app-ios">
+      <b>iPhone и iPad — без App Store</b>
+      <ol class="ios-steps">
+        <li>Откройте <b>arpimessenger.alwaysdata.net</b> в Safari.</li>
+        <li>Нажмите кнопку «Поделиться» <span class="ios-share">□↑</span> внизу экрана.</li>
+        <li>Выберите «На экран „Домой“» и нажмите «Добавить».</li>
+        <li>Запускайте ARPI с иконки — приложение откроется без адресной строки, с push-уведомлениями.</li>
+      </ol>
+      <small class="muted">Это полноценное PWA-приложение: работает офлайн-оболочка, обновляется само.</small>
+    </div>
+    <div class="download-row">
+      <a class="btn btn-tonal" href="/api/download/arpi.apk" download="arpi.apk">
+        <svg class="ico"><use href="#i-download"></use></svg>Скачать APK (Android)
+      </a>
+      <a class="btn btn-tonal" href="/api/download/arpi.exe" download="arpi.exe">
+        <svg class="ico"><use href="#i-download"></use></svg>Скачать EXE (Windows)
+      </a>
+    </div>
+    <small class="muted">APK — для телефона, EXE — для ПК. Файлы скачиваются с этого сервера.</small>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-admin" hidden>
+  <div class="dialog dialog-admin" role="dialog" aria-modal="true" aria-label="Админ-панель">
+    <h2>Админ-панель</h2>
+    <p class="dialog-sub">Только для владельца ARPI. Статистика, заявки, балансы и приз 21:00.</p>
+
+    <div class="admin-stats" id="admin-stats"></div>
+
+    <div class="admin-block">
+      <b class="wallet-hist-title">Заявки на вывод</b>
+      <div id="admin-withdrawals"></div>
+    </div>
+
+    <div class="admin-block">
+      <b class="wallet-hist-title">Пользователи</b>
+      <label class="field admin-search">
+        <input id="admin-user-search" type="search" placeholder=" " maxlength="60">
+        <span>Поиск по имени, почте или @нику</span>
+      </label>
+      <div id="admin-users"></div>
+    </div>
+
+    <div class="admin-block">
+      <b class="wallet-hist-title">Приз 21:00</b>
+      <div id="admin-drop"></div>
+    </div>
+
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-wallet" hidden>
+  <div class="dialog dialog-wallet" role="dialog" aria-modal="true" aria-label="ARPI Pay">
+    <h2>ARPI Pay</h2>
+    <p class="dialog-sub">Кошелёк и пополнение картой МИР</p>
+
+    <div class="wallet-card wallet-hero">
+      <div class="wallet-top">
+        <span class="wallet-brand">ARPI<b>PAY</b></span>
+        <span class="mir-badge">МИР</span>
+      </div>
+      <b class="wallet-sum" id="wallet-sum">0 ₽</b>
+      <small id="wallet-card-mask">Карта не привязана</small>
+    </div>
+
+    <section class="wallet-drop" id="wallet-drop" hidden>
+      <div class="wallet-drop-top">
+        <span class="wallet-drop-title">🎁 Удача 21:00</span>
+        <span class="wallet-drop-timer" id="wallet-drop-timer"></span>
+      </div>
+      <p class="wallet-drop-text" id="wallet-drop-text"></p>
+      <button class="btn btn-filled" id="wallet-drop-claim-btn" type="button" hidden>Получить</button>
+      <form class="wallet-drop-take" id="wallet-drop-take" hidden>
+        <div class="amount-chips" id="wallet-drop-chips">
+          <button class="amount-chip" type="button" data-amount="100">100 ₽</button>
+          <button class="amount-chip" type="button" data-amount="300">300 ₽</button>
+          <button class="amount-chip" type="button" data-amount="500">500 ₽</button>
+          <button class="amount-chip" type="button" data-amount="1000">1 000 ₽</button>
+        </div>
+        <label class="field">
+          <input id="wallet-drop-amount" inputmode="numeric" maxlength="4" placeholder=" ">
+          <span>Сумма до 1 000 ₽</span>
+        </label>
+        <button class="btn btn-filled" id="wallet-drop-take-btn" type="submit">Забрать деньги</button>
+      </form>
+      <div class="wallet-drop-done" id="wallet-drop-done" hidden></div>
+    </section>
+
+    <button class="btn btn-filled wallet-open" id="wallet-topup-open" type="button">
+      <svg class="ico"><use href="#i-plus-circle"></use></svg>Пополнить картой МИР
+    </button>
+
+    <form class="wallet-form" id="wallet-form" hidden>
+      <div class="amount-chips" id="amount-chips">
+        <button class="amount-chip" type="button" data-amount="100">100 ₽</button>
+        <button class="amount-chip" type="button" data-amount="300">300 ₽</button>
+        <button class="amount-chip" type="button" data-amount="500">500 ₽</button>
+        <button class="amount-chip" type="button" data-amount="1000">1 000 ₽</button>
+        <button class="amount-chip" type="button" data-amount="2000">2 000 ₽</button>
+      </div>
+      <label class="field">
+        <input id="card-number" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder=" ">
+        <span>Номер карты МИР</span>
+      </label>
+      <div class="field-row">
+        <label class="field"><input id="card-exp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder=" "><span>ММ/ГГ</span></label>
+        <label class="field"><input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder=" "><span>CVV</span></label>
+        <label class="field"><input id="card-amount" inputmode="numeric" maxlength="6" placeholder=" "><span>Сумма, ₽</span></label>
+      </div>
+      <label class="field"><input id="card-holder" autocomplete="cc-name" maxlength="40" placeholder=" "><span>Владелец карты</span></label>
+      <p class="wallet-note">Тестовый платёж: реальные деньги не списываются, номер карты не сохраняется — только последние 4 цифры.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-text" type="button" data-close>Отмена</button>
+        <button class="btn btn-filled" id="wallet-pay" type="submit">Пополнить</button>
+      </div>
+    </form>
+
+    <button class="btn btn-text wallet-open" id="wallet-withdraw-open" type="button">
+      <svg class="ico"><use href="#i-card"></use></svg>Вывести деньги с ARPI Pay
+    </button>
+
+    <form class="wallet-form" id="withdraw-form" hidden>
+      <div class="amount-chips" id="withdraw-chips">
+        <button class="amount-chip" type="button" data-amount="500">500 ₽</button>
+        <button class="amount-chip" type="button" data-amount="1000">1 000 ₽</button>
+        <button class="amount-chip" type="button" data-amount="2000">2 000 ₽</button>
+        <button class="amount-chip" type="button" data-amount="5000">5 000 ₽</button>
+        <button class="amount-chip" type="button" data-amount="10000">10 000 ₽</button>
+      </div>
+      <div class="withdraw-methods" id="withdraw-methods" role="tablist" aria-label="Способ вывода">
+        <button class="seg-btn is-active" type="button" data-method="card">На карту</button>
+        <button class="seg-btn" type="button" data-method="sbp">По СБП</button>
+      </div>
+      <label class="field">
+        <input id="withdraw-destination" inputmode="numeric" maxlength="23" placeholder=" ">
+        <span id="withdraw-dest-label">Номер карты</span>
+      </label>
+      <label class="field">
+        <input id="withdraw-amount" inputmode="numeric" maxlength="6" placeholder=" ">
+        <span>Сумма, ₽</span>
+      </label>
+      <p class="wallet-note">Вывод от 100 до 100 000 ₽. Сумма списывается сразу, заявку проверяет владелец ARPI. При отказе деньги вернутся на баланс.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-text" type="button" id="withdraw-cancel">Отмена</button>
+        <button class="btn btn-filled" id="withdraw-submit" type="submit">Вывести</button>
+      </div>
+    </form>
+
+    <div class="wallet-history" id="withdraw-history"></div>
+    <div class="wallet-history" id="withdraw-admin" hidden></div>
+
+    <div class="wallet-history" id="wallet-history"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-gifts" hidden>
+  <div class="dialog dialog-gifts" role="dialog" aria-modal="true" aria-label="Подарки">
+    <h2>Подарки</h2>
+    <p class="dialog-sub">Платные подарки ARPI — ими можно делиться с друзьями</p>
+
+    <div class="gift-balance gift-pay-banner">
+      <span>Оплата переводом на карту МИР или СБП</span>
+      <b id="gift-balance">ARPI</b>
+    </div>
+
+    <div class="gift-tabs">
+      <button class="gift-tab is-on" type="button" data-gift-tab="catalog">Каталог</button>
+      <button class="gift-tab" type="button" data-gift-tab="received">Мне подарили</button>
+      <button class="gift-tab" type="button" data-gift-tab="sent">Я подарил</button>
+      <button class="gift-tab" type="button" data-gift-tab="market">Маркет</button>
+      <button class="gift-tab" type="button" data-gift-tab="orders">Заявки</button>
+      <button class="gift-tab" type="button" data-gift-tab="auto" id="gift-auto-tab" hidden>Авто-проверка</button>
+      <button class="gift-tab" type="button" data-gift-tab="owner" id="gift-owner-tab" hidden>Создать</button>
+    </div>
+
+    <div class="gift-pane" id="gift-pane-catalog">
+      <div class="gift-grid" id="gift-grid"></div>
+    </div>
+    <div class="gift-pane" id="gift-pane-received" hidden>
+      <div class="gift-history" id="gift-received"></div>
+    </div>
+    <div class="gift-pane" id="gift-pane-sent" hidden>
+      <div class="gift-history" id="gift-sent"></div>
+    </div>
+    <div class="gift-pane" id="gift-pane-market" hidden>
+      <p class="gift-market-hint">Подарки от других пользователей. Комиссия сервиса — 10%, остальное получает продавец.</p>
+      <div class="gift-grid" id="gift-market"></div>
+    </div>
+    <div class="gift-pane" id="gift-pane-orders" hidden>
+      <div class="gift-history" id="gift-orders"></div>
+    </div>    <div class="gift-pane" id="gift-pane-auto" hidden>
+      <div class="auto-pay-card">
+        <div class="auto-pay-head">
+          <div>
+            <b>Авто-проверка платежа</b>
+            <small>Сервер сам подтвердит оплату, когда придёт банковское уведомление с кодом заявки.</small>
+          </div>
+          <button class="auto-toggle" id="auto-pay-toggle" type="button" role="switch" aria-checked="true">
+            <span></span>
+          </button>
+        </div>
+        <div class="auto-note">
+          Каждая заявка получает код <b>ARPI-XXXXX</b>. Покупатель пишет его в комментарии к переводу.
+          Настройте пересылку SMS/push от банка на адрес ниже — оплата подтвердится автоматически.
+        </div>
+        <label class="field"><input id="auto-url" readonly placeholder=" "><span>Webhook для банковских уведомлений</span></label>
+        <div class="auto-row">
+          <button class="btn btn-tonal btn-sm" id="auto-copy-url" type="button">Скопировать webhook</button>
+          <button class="btn btn-text btn-sm" id="auto-rotate" type="button">Новый токен</button>
+        </div>
+        <div class="auto-sms">
+          <label class="field"><textarea id="auto-sms-text" rows="3" placeholder=" " maxlength="2000"></textarea><span>Или вставьте SMS банка вручную</span></label>
+          <button class="btn btn-filled btn-sm" id="auto-sms-check" type="button">Проверить платёж</button>
+        </div>
+      </div>
+      <div class="auto-sub">Ожидают оплаты</div>
+      <div class="gift-history" id="auto-pending"></div>
+      <div class="auto-sub">Последние проверки</div>
+      <div class="gift-history" id="auto-events"></div>
+    </div>
+    <div class="gift-pane" id="gift-pane-owner" hidden>
+      <form class="gift-form" id="gift-form">
+        <label class="gift-photo-pick">
+          <span class="gift-photo-preview" id="gift-photo-preview">📷</span>
+          <span class="gift-photo-hint">
+            <b>Фото подарка</b>
+            <small>Нажмите, чтобы выбрать фото (PNG, JPEG, WebP)</small>
+          </span>
+          <input id="gift-photo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </label>
+        <div class="field-row">
+          <label class="field field-emoji"><input id="gift-emoji" maxlength="4" placeholder=" " value="🎁"><span>Эмодзи</span></label>
+          <label class="field"><input id="gift-title" maxlength="40" placeholder=" "><span>Название</span></label>
+          <label class="field"><input id="gift-price" inputmode="numeric" maxlength="6" placeholder=" "><span>Цена, ₽</span></label>
+        </div>
+        <p class="wallet-note">Подарки создаёт только владелец ARPI. Покупатель переводит цену на карту МИР или по СБП, владелец подтверждает оплату.</p>
+        <button class="btn btn-filled" type="submit">Добавить подарок</button>
+      </form>
+    </div>
+
+    <input id="gift-photo-edit" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-gift-send" hidden>
+  <div class="dialog dialog-gift-pay" role="dialog" aria-modal="true" aria-label="Отправить подарок">
+    <h2>Подарок за реальные деньги</h2>
+    <p class="dialog-sub" id="gift-send-sub">Выберите получателя</p>
+    <div class="gift-send-gift" id="gift-send-gift"></div>
+
+    <div class="gift-balance-pay" id="gift-balance-pay" hidden>
+      <div class="gift-balance-row">
+        <span>Баланс ARPI Pay</span>
+        <b id="gift-balance-sum">0 ₽</b>
+      </div>
+      <p class="wallet-note">Коллекционный подарок спишется с баланса ARPI Pay. Его можно перепродать на маркете подарков.</p>
+      <button class="btn btn-filled" id="gift-balance-buy" type="button">Купить с баланса</button>
+    </div>
+
+    <label class="field"><input id="gift-user-search" placeholder=" " autocomplete="off"><span>Поиск получателя: имя или email</span></label>
+    <div class="gift-users" id="gift-users"></div>
+
+    <div id="gift-manual-pay">
+      <div class="gift-pay-requisites" id="gift-pay-requisites">
+        <div class="gift-req-head">
+          <b>Переведите точную сумму</b>
+          <span id="gift-pay-amount">0 ₽</span>
+        </div>
+        <button class="gift-req" id="gift-copy-card" type="button">
+          <span class="gift-req-label">Карта МИР</span>
+          <b id="gift-req-card">2200 7012 3479 5604</b>
+          <small>Нажмите, чтобы скопировать номер</small>
+        </button>
+        <button class="gift-req" id="gift-copy-phone" type="button">
+          <span class="gift-req-label">СБП по номеру телефона</span>
+          <b id="gift-req-phone">+7 953 945-17-07</b>
+          <small>Нажмите, чтобы скопировать номер</small>
+        </button>
+        <p class="wallet-note">Деньги приходят напрямую владельцу ARPI. Сначала создайте заявку — сервер выдаст код оплаты. Укажите этот код в комментарии к переводу, и оплата подтвердится автоматически.</p>
+      </div>
+
+      <div class="gift-method" id="gift-method">
+        <button class="gift-method-chip is-on" type="button" data-method="card">Карта МИР</button>
+        <button class="gift-method-chip" type="button" data-method="sbp">СБП</button>
+      </div>
+
+      <label class="field"><input id="gift-amount" inputmode="numeric" maxlength="7" placeholder=" "><span>Сумма перевода, ₽</span></label>
+      <label class="field"><input id="gift-payer" maxlength="60" placeholder=" "><span>Имя отправителя перевода</span></label>
+      <label class="field"><input id="gift-contact" maxlength="80" placeholder=" "><span>Телефон или email для связи</span></label>
+      <label class="gift-photo-pick gift-receipt-pick">
+        <span class="gift-photo-preview" id="gift-receipt-preview">🧾</span>
+        <span class="gift-photo-hint">
+          <b>Чек об оплате (необязательно)</b>
+          <small>Скриншот перевода поможет, если банк не пришлёт уведомление</small>
+        </span>
+        <input id="gift-receipt" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </label>
+    </div>
+
+    <label class="field"><input id="gift-message" maxlength="300" placeholder=" "><span>Сообщение (необязательно)</span></label>
+
+    <div class="dialog-actions">
+      <button class="btn btn-text" type="button" data-close>Отмена</button>
+      <button class="btn btn-filled" id="gift-send-go" type="button" disabled>Создать заявку и получить код</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-gift-code" hidden>
+  <div class="dialog dialog-gift-pay" role="dialog" aria-modal="true" aria-label="Код оплаты подарка">
+    <h2>Заявка создана</h2>
+    <p class="dialog-sub">Переведите сумму и укажите код в комментарии — оплата подтвердится сама.</p>
+    <div class="gift-code-box">
+      <span>Код платежа</span>
+      <b id="gift-code-value">ARPI-XXXXX</b>
+      <small>Обязательно добавьте его в комментарий к переводу</small>
+    </div>
+    <div class="gift-code-sum" id="gift-code-sum"></div>
+    <div class="gift-pay-requisites">
+      <button class="gift-req" id="gift-code-card" type="button">
+        <span class="gift-req-label">Карта МИР</span>
+        <b id="gift-code-card-num">2200 7012 3479 5604</b>
+        <small>Нажмите, чтобы скопировать</small>
+      </button>
+      <button class="gift-req" id="gift-code-phone" type="button">
+        <span class="gift-req-label">СБП по номеру</span>
+        <b id="gift-code-phone-num">+7 953 945-17-07</b>
+        <small>Нажмите, чтобы скопировать</small>
+      </button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-tonal" id="gift-code-copy" type="button">Скопировать код</button>
+      <button class="btn btn-filled" id="gift-code-orders" type="button">Мои заявки</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-wrap" id="dlg-folders" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>Папки чатов</h2>
+    <p class="dialog-sub">Покажите только нужный тип переписок.</p>
+    <div class="folder-list" id="folder-list"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="call-screen" id="call-screen" hidden>
+  <video class="call-remote" id="call-remote" autoplay playsinline muted hidden></video>
+  <video class="call-local" id="call-local" autoplay playsinline muted hidden></video>
+  <div class="call-card">
+    <div class="avatar call-avatar" id="call-avatar">?</div>
+    <h2 id="call-name">Звонок</h2>
+    <p class="call-status" id="call-status">Соединяем…</p>
+    <div class="call-actions">
+      <button class="call-btn call-accept" id="call-accept" type="button" title="Принять" aria-label="Принять" hidden>
+        <svg class="ico"><use href="#i-phone"></use></svg>
+      </button>
+      <button class="call-btn call-ctrl" id="call-mic" type="button" title="Микрофон" aria-label="Микрофон">
+        <svg class="ico"><use href="#i-mic"></use></svg>
+      </button>
+      <button class="call-btn call-ctrl" id="call-cam" type="button" title="Камера" aria-label="Камера" hidden>
+        <svg class="ico"><use href="#i-camera"></use></svg>
+      </button>
+      <button class="call-btn call-hangup" id="call-hangup" type="button" title="Завершить" aria-label="Завершить">
+        <svg class="ico"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <small class="call-hint" id="call-hint">Звук идёт напрямую между устройствами</small>
+  </div>
+</div>
+
+<div class="shorts-screen" id="shorts-screen" hidden>
+  <header class="shorts-head">
+    <button class="shorts-icon" id="shorts-close" type="button" title="Назад" aria-label="Назад">
+      <svg class="ico"><use href="#i-back"></use></svg>
+    </button>
+    <h2>Shorts</h2>
+    <button class="shorts-icon" id="shorts-sound" type="button" title="Включить звук" aria-label="Звук">
+      <svg class="ico"><use href="#i-volume-off"></use></svg>
+    </button>
+    <button class="shorts-icon" id="shorts-upload" type="button" title="Загрузить видео" aria-label="Загрузить видео">
+      <svg class="ico"><use href="#i-plus-video"></use></svg>
+    </button>
+  </header>
+  <div class="shorts-feed" id="shorts-feed"></div>
+  <div class="shorts-empty" id="shorts-empty" hidden>
+    <div class="shorts-empty-ico">🎬</div>
+    <b>Пока нет видео</b>
+    <p>Загрузите первое вертикальное видео — оно появится в ленте Shorts.</p>
+  </div>
+  <div class="shorts-progress" id="shorts-progress" hidden>
+    <div class="shorts-progress-bar"><i id="shorts-progress-fill"></i></div>
+    <span id="shorts-progress-text">Загружаем видео…</span>
+  </div>
+  <div class="shorts-sheet" id="shorts-sheet" hidden>
+    <header class="shorts-sheet-head">
+      <b>Комментарии</b>
+      <button class="shorts-icon" id="shorts-sheet-close" type="button" aria-label="Закрыть">
+        <svg class="ico"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="shorts-comments" id="shorts-comments-list"></div>
+    <form class="shorts-comment-form" id="shorts-comment-form">
+      <input id="shorts-comment-input" maxlength="500" placeholder="Комментарий…" autocomplete="off">
+      <button class="shorts-send" type="submit" aria-label="Отправить">
+        <svg class="ico"><use href="#i-send"></use></svg>
+      </button>
+    </form>
+  </div>
+  <input id="shorts-file" type="file" accept="video/mp4,video/webm,video/quicktime" hidden>
+</div>
+
+<div class="emoji-picker" id="emoji-picker" hidden></div>
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+
+<script src="qrcode.min.js?v=33"></script>
+<script>
+  /* Если соединение оборвётся на медленной сети — пробуем загрузить app.js ещё раз. */
+  window.__arpiTries = 0;
+  window.__arpiLoadApp = function () {
+    var el = document.createElement('script');
+    el.src = 'app.js?v=38&r=' + Date.now();
+    el.onerror = function () {
+      if (window.__arpiTries++ < 3) setTimeout(window.__arpiLoadApp, 1200);
+    };
+    document.body.appendChild(el);
+  };
+</script>
+<!-- TAYNA_START -->
+<link rel="stylesheet" href="tayna.css?v=33" id="tayna-css">
+<div class="dialog-wrap" id="dlg-tayna" hidden>
+  <div class="dialog dialog-tayna" role="dialog" aria-modal="true" aria-labelledby="tayna-title">
+    <div class="tayna-head">
+      <div class="tayna-star" aria-hidden="true">✦</div>
+      <div>
+        <h2 id="tayna-title">ТАЙНА ЖЕЛАНИЙ</h2>
+        <p class="dialog-sub">5 испытаний · 5 кодов · общий чат</p>
+      </div>
+    </div>
+    <div class="tayna-steps" id="tayna-steps"></div>
+    <div class="tayna-stage-card">
+      <div class="tayna-stage-top">
+        <b id="tayna-stage-title">Этап 1</b>
+        <span class="tayna-progress" id="tayna-stage-progress"></span>
+      </div>
+      <p class="tayna-instruction" id="tayna-instruction"></p>
+      <div class="tayna-board" id="tayna-board"></div>
+      <p class="tayna-msg" id="tayna-msg" role="status"></p>
+    </div>
+    <div class="tayna-reveal" id="tayna-reveal" hidden></div>
+    <div class="tayna-code-box">
+      <label for="tayna-code-input">Ввести код желания</label>
+      <div class="tayna-code-row">
+        <input id="tayna-code-input" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="1POXV">
+        <button class="btn btn-filled" id="tayna-code-send" type="button">Отправить</button>
+      </div>
+      <p class="tayna-msg" id="tayna-code-msg" role="status"></p>
+    </div>
+    <div class="tayna-chat" id="tayna-chat" hidden>
+      <div class="tayna-chat-head">
+        <b>Общий чат игры</b>
+        <button class="btn btn-text btn-mini" id="tayna-chat-refresh" type="button">Обновить</button>
+      </div>
+      <div class="tayna-chat-list" id="tayna-chat-list"></div>
+      <div class="tayna-chat-form">
+        <input id="tayna-chat-input" maxlength="600" autocomplete="off" placeholder="Сообщение участникам…">
+        <button class="btn btn-filled btn-mini" id="tayna-chat-send" type="button">Отправить</button>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-text" data-close type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+<script src="tayna.js?v=33" defer id="tayna-script"></script>
+<!-- TAYNA_END -->
+<script src="app.js?v=38" fetchpriority="high" onerror="window.__arpiTries++;window.__arpiLoadApp()"></script>
+</body>
+</html>
+
+
+

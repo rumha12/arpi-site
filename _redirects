@@ -1,0 +1,4 @@
+# Дублирует netlify.toml для случая drag-and-drop деплоя (без сборки).
+# /api/* -> backend на PythonAnywhere, всё остальное -> SPA.
+/api/*  https://arpimenegersait.pythonanywhere.com/api/:splat  200!
+/*      /index.html  200

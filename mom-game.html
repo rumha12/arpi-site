@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=993e9947-21d0-4959-b61d-04bac408c6ea
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b140c">
+<meta name="description" content="Игра-поздравление ко Дню матери для Татьяны от сына Миши">
+<link rel="icon" href="/icon-192.png">
+<title>С Днём Матери, Татьяна! — ARPI</title>
+<style>
+:root{
+  --bg:#0b140c; --surface:#14231a; --surface-2:#1b2e22; --surface-3:#24382a;
+  --primary:#4caf50; --primary-light:#81c784; --gold:#ffd166; --pink:#ff8fab;
+  --text:#eef7ee; --muted:#a9c0ac; --border:#ffffff17;
+  --radius:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+body{overflow-x:hidden}
+button,a{font:inherit}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(circle at 18% -5%,#1e4327 0,transparent 52%),
+             radial-gradient(circle at 92% 12%,#33213c 0,transparent 48%),
+             linear-gradient(165deg,#09120b 0%,#112016 58%,#09120b 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.22;animation:float 10s ease-in-out infinite}
+.orb.a{width:280px;height:280px;background:#4caf50;top:-70px;left:-60px}
+.orb.b{width:240px;height:240px;background:#ff8fab;top:22%;right:-90px;animation-delay:-3s}
+.orb.c{width:300px;height:300px;background:#ffd166;bottom:-120px;left:25%;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(20px,-24px,0) scale(1.12)}}
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 14px 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;
+  font-weight:700;font-size:14px;border-radius:999px;padding:8px 12px;background:#ffffff0a;border:1px solid var(--border)}
+.brand:hover{color:var(--text);background:#ffffff14}
+.sound-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.sound-btn:active{transform:scale(.94)}
+.screen{display:none;animation:fade .35s ease both}
+.screen.is-active{display:block}
+.screen[hidden]{display:none!important}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;text-align:center;border-radius:28px;padding:34px 20px 30px;
+  background:linear-gradient(160deg,#1b3323,#101d15);border:1px solid var(--border);
+  box-shadow:0 22px 60px #0007}
+.bouquet{font-size:54px;letter-spacing:-6px;filter:drop-shadow(0 8px 18px #0008);animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+.kicker{display:inline-block;margin:18px 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);font-weight:800}
+h1.title{margin:6px 0 10px;font-size:clamp(28px,7vw,46px);line-height:1.03;letter-spacing:-.02em;
+  background:linear-gradient(92deg,#a5d6a7 0%,#ffd166 52%,#ff8fab 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1.title b{font-weight:900}
+.lead{color:var(--muted);font-size:15px;line-height:1.5;max-width:430px;margin:0 auto 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+  border-radius:999px;padding:14px 24px;font-weight:800;font-size:15px;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{color:#0b1a0e;background:linear-gradient(135deg,#81c784,#4caf50);
+  box-shadow:0 10px 26px #4caf5040}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:#ffffff0d;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:#ffffff18}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.hint{margin-top:16px;color:#8ba590;font-size:12px}
+.panel{border-radius:24px;background:var(--surface);border:1px solid var(--border);padding:18px;
+  box-shadow:0 18px 50px #0006}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.stage-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-light)}
+.panel h2{margin:2px 0 4px;font-size:22px;letter-spacing:-.01em}
+.panel p.sub{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.stat{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;white-space:nowrap}
+.stat small{color:var(--muted);font-weight:600}
+.progress{height:8px;border-radius:99px;background:#ffffff12;overflow:hidden;margin:14px 0}
+.progress>i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#4caf50,#ffd166);transition:width .25s}
+.playfield{position:relative;height:min(50vh,400px);min-height:300px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);
+  background:radial-gradient(circle at 50% 100%,#2b5a35 0,transparent 60%),linear-gradient(180deg,#101e16,#15281c)}
+.fall-item{position:absolute;top:-56px;font-size:34px;line-height:1;cursor:pointer;user-select:none;
+  filter:drop-shadow(0 6px 10px #0009);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(var(--drop)) rotate(24deg)}}
+.burst{position:absolute;font-size:18px;pointer-events:none;animation:burst .65s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.basket{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:38px;opacity:.85;
+  filter:drop-shadow(0 8px 14px #0009);pointer-events:none}
+.toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:3;white-space:nowrap;
+  background:#0d1b12e6;border:1px solid #ffffff24;border-radius:999px;padding:8px 16px;font-size:13px;
+  font-weight:700;color:var(--gold);opacity:0;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}
+.overlay{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;
+  background:#08120bd9;backdrop-filter:blur(6px);padding:20px}
+.overlay[hidden]{display:none}
+/* 2D-мир: хранилище подарков */
+.world{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--border);
+  background:linear-gradient(160deg,#102318,#0b1710);padding:8px}
+.world-grid,.world-entities{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(9,1fr);
+  width:100%;aspect-ratio:12/9;gap:2px}
+.world-entities{position:absolute;inset:8px;pointer-events:none}
+.world-cell{display:grid;place-items:center;border-radius:5px;background:#ffffff08;font-size:clamp(9px,2vw,16px)}
+.world-cell.wall{background:linear-gradient(160deg,#23452b,#162a1b);box-shadow:inset 0 1px 0 #ffffff12}
+.world-cell.flower{background:#ff8fab12}
+.entity{display:grid;place-items:center;font-size:clamp(16px,4vw,30px);line-height:1;
+  transition:grid-column .14s linear,grid-row .14s linear,transform .14s;
+  filter:drop-shadow(0 3px 6px #000a)}
+.entity.player{font-size:clamp(20px,5vw,34px);z-index:3;animation:hero-pulse 1.8s ease-in-out infinite}
+.entity.player.hurt{opacity:.55;animation:none}
+@keyframes hero-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.entity.key{z-index:2;animation:key-glow 1.2s ease-in-out infinite}
+@keyframes key-glow{0%,100%{transform:scale(1) rotate(-8deg)}50%{transform:scale(1.2) rotate(8deg)}}
+.entity.vault{z-index:1}
+.entity.vault.open{animation:vault-open .6s ease both}
+@keyframes vault-open{0%{transform:scale(1)}50%{transform:scale(1.45) rotate(-8deg)}100%{transform:scale(1.2)}}
+.entity.enemy{z-index:2;animation:enemy-float 1s ease-in-out infinite}
+@keyframes enemy-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.world-toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;white-space:nowrap;
+  background:#0d1b12e6;border:1px solid #ffffff24;border-radius:999px;padding:7px 14px;font-size:12.5px;
+  font-weight:700;color:var(--gold);opacity:0;transition:opacity .2s,transform .2s}
+.world-toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}
+.world-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.dpad{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px);gap:4px}
+.dpad button{border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);
+  font-size:17px;cursor:pointer}
+.dpad button:active{background:var(--primary);color:#0b1a0e;transform:scale(.94)}
+.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}
+.vault-slot{flex:1;min-width:210px;padding:12px 14px;border-radius:16px;border:1px solid var(--border);
+  background:var(--surface-2);font-size:13px;font-weight:700;color:var(--muted)}
+.vault-slot span{font-size:20px;margin-right:8px}
+.vault-slot.active{border-color:#ffd16688;background:#ffd1661c;color:var(--gold);box-shadow:0 0 22px #ffd16626}
+.key-note{margin-top:16px;padding:12px;border-radius:16px;background:#ffd16614;border:1px solid #ffd16644;
+  color:var(--gold);font-weight:800;font-size:14px}
+.world-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.final-wrap{position:relative;overflow:hidden;border-radius:28px;padding:30px 20px 26px;text-align:center;
+  background:linear-gradient(165deg,#203a27,#101e15 70%);border:1px solid #ffffff1f;
+  box-shadow:0 30px 80px #0008}
+.card-emoji{font-size:50px;animation:sway 3s ease-in-out infinite}
+.final-wrap h2{margin:12px 0 8px;font-size:clamp(26px,6.4vw,40px);line-height:1.05;
+  background:linear-gradient(92deg,#a5d6a7,#ffd166 55%,#ff8fab);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.letter{max-width:480px;margin:14px auto 20px;color:#dcebdc;font-size:15px;line-height:1.65;text-align:center}
+.letter b{color:var(--gold)}
+.gift-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:9px;margin-top:18px}
+.gift-mini{background:#ffffff0a;border:1px solid var(--border);border-radius:16px;padding:12px 6px}
+.gift-mini b{display:block;font-size:27px;line-height:1}
+.gift-mini span{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.sign{margin-top:18px;font-size:16px;font-weight:800;color:var(--gold)}
+.surprise{margin:18px auto 0;max-width:430px;padding:14px 16px;border-radius:18px;
+  background:linear-gradient(135deg,#4caf5026,#ffd1661f);border:1px solid #ffd16655;
+  box-shadow:0 10px 30px #0005}
+.surprise b{display:block;font-size:18px;color:var(--gold)}
+.surprise small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation:confetti-fall linear forwards}
+@keyframes confetti-fall{to{transform:translateY(760px) rotate(720deg);opacity:.1}}
+@media (max-width:480px){
+  .app{padding:10px 10px 36px}
+  .hero{padding:26px 16px 24px}
+  .bouquet{font-size:46px}
+  .panel{padding:14px}
+  .world-controls{gap:8px}
+  .dpad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,38px)}
+  .playfield{height:min(52vh,380px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+
+<main class="app">
+  <div class="topbar">
+    <a class="brand" href="/">← В ARPI</a>
+    <button class="sound-btn" id="sound-btn" type="button" title="Звук" aria-label="Переключить звук">🔊</button>
+  </div>
+
+  <!-- СТАРТ -->
+  <section class="screen is-active" id="screen-start">
+    <div class="hero">
+      <div class="bouquet">🌹💐🌷</div>
+      <div class="kicker">Игра-поздравление · ARPI</div>
+      <h1 class="title"><b>С ДНЁМ МАТЕРИ,<br>ТАТЬЯНА!</b></h1>
+      <p class="lead">Мама, это игра только для тебя ❤️ Собери подарки, найди ключ, пройди мимо противников и открой хранилище с сюрпризом от Миши.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="start-btn" type="button">Начать игру →</button>
+      </div>
+      <div class="hint">2 мини-игры · около 2 минут · можно на телефоне</div>
+    </div>
+  </section>
+
+  <!-- УРОВЕНЬ 1 -->
+  <section class="screen" id="screen-collect" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="stage-tag">Уровень 1 из 2</div>
+          <h2>Собери подарки для мамы</h2>
+          <p class="sub">Нажимай на падающие подарки — каждый из них для Татьяны 💚</p>
+        </div>
+        <div class="stat">🎁 <span id="collect-count">0</span>/12</div>
+      </div>
+      <div class="progress"><i id="collect-progress"></i></div>
+      <div class="playfield" id="playfield">
+        <div class="toast" id="collect-toast"></div>
+        <div class="basket">🧺</div>
+        <div class="overlay" id="collect-overlay" hidden>
+          <div>
+            <div style="font-size:40px">🌸</div>
+            <h2 id="overlay-title" style="margin:8px 0">Время вышло!</h2>
+            <p class="sub" id="overlay-text">Ничего страшного — попробуй ещё раз, мама всё равно лучшая!</p>
+            <div class="btn-row"><button class="btn btn-primary" id="retry-btn" type="button">Ещё раз</button>
+            <button class="btn btn-ghost" id="collect-home" type="button">На старт</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-head" style="margin:14px 0 0">
+        <div class="stat">⏱ <span id="collect-time">40</span> сек</div>
+        <button class="btn btn-ghost" id="collect-skip" type="button" title="Перейти к следующей игре">Пропустить →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- УРОВЕНЬ 2 -->
+  <section class="screen" id="screen-world" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="stage-tag">Уровень 2 из 2 · 2D-мир</div>
+          <h2>Хранилище подарков</h2>
+          <p class="sub">Найди ключ 🔑, обходи противников 👾 и донеси его до подарка 🎁</p>
+        </div>
+        <div class="stat">🔑 <span id="world-keys">0</span>/1</div>
+      </div>
+      <div class="progress"><i id="world-progress"></i></div>
+      <div class="world" id="world">
+        <div class="world-grid" id="world-grid"></div>
+        <div class="world-entities" id="world-entities"></div>
+        <div class="world-toast" id="world-toast"></div>
+      </div>
+      <div class="world-controls">
+        <div class="dpad" id="world-dpad">
+          <button class="up" type="button" data-dir="0,-1" aria-label="Вверх">↑</button>
+          <button class="left" type="button" data-dir="-1,0" aria-label="Влево">←</button>
+          <button class="down" type="button" data-dir="0,1" aria-label="Вниз">↓</button>
+          <button class="right" type="button" data-dir="1,0" aria-label="Вправо">→</button>
+        </div>
+        <div class="vault-slot" id="vault-slot"><span>🔒</span> Ключ ещё не найден</div>
+      </div>
+      <div class="world-foot">
+        <div class="stat">Шагов: <span id="world-steps" style="margin-left:6px">0</span></div>
+        <div class="btn-row" style="margin:0">
+          <button class="btn btn-ghost" id="world-reset" type="button">Заново</button>
+          <button class="btn btn-ghost" id="world-home" type="button">На старт</button>
+        </div>
+      </div>
+      <p class="hint">Управление: стрелки клавиатуры, WASD или кнопки на экране</p>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="screen" id="screen-final" hidden>
+    <div class="final-wrap">
+      <div class="confetti" id="confetti"></div>
+      <div class="card-emoji">💐🌹💐</div>
+      <h2><b>С ДНЁМ МАТЕРИ,<br>ТАТЬЯНА!</b></h2>
+      <p class="letter">
+        Мамочка, родная! Спасибо за твоё <b>тёплое сердце</b>, за то, что всегда рядом,
+        за объятия и за веру в меня. Ты — моя самая большая удача.
+        Пусть в твоём дне будет столько же света и любви, сколько ты даёшь мне каждый день.<br><br>
+        <b>Люблю тебя крепко-крепко!</b>
+      </p>
+      <div class="key-note">🔑 Ключ активировал хранилище подарков — всё, что внутри, теперь твоё!</div>
+      <div class="gift-row" id="final-gifts"></div>
+      <div class="sign">С днём матери, мама! · Твой сын Миша 🤍</div>
+      <div class="surprise">🎁 <b>Твой подарок находится в бане!</b>
+        <small>Загляни туда — там сюрприз от Миши 🔥</small>
+      </div>
+      <div class="btn-row" style="margin-top:20px">
+        <button class="btn btn-primary" id="replay-btn" type="button">Сыграть ещё раз</button>
+        <a class="btn btn-ghost" href="/">В ARPI</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/mom-game.js?v=57"></script></body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="993e9947-21d0-4959-b61d-04bac408c6ea" data-app-host="app.netlify.com" data-account-tier="free"></script>

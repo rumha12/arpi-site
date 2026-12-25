@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Просмотр записи</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 8px 10px; flex-wrap: wrap; }
+  .bar button { font-size: 14px; padding: 6px 10px; }
+  #t { font-variant-numeric: tabular-nums; min-width: 120px; }
+  video { display: block; width: 900px; max-width: 100%; background: #000; }
+  input[type=file] { color: #ccc; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <input type="file" id="f" accept="video/*">
+  <button onclick="step(-1)">−1 c</button>
+  <button onclick="step(-0.1)">−0.1 c</button>
+  <button onclick="step(0.1)">+0.1 c</button>
+  <button onclick="step(1)">+1 c</button>
+  <span id="t">—</span>
+</div>
+<video id="v" controls></video>
+<script>
+  const v = document.getElementById('v');
+  const t = document.getElementById('t');
+  document.getElementById('f').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    v.src = URL.createObjectURL(file);
+    document.title = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+  });
+  function step(d) {
+    if (!v.src) return;
+    v.currentTime = Math.max(0, Math.min((v.duration || 0) - 0.01, v.currentTime + d));
+    t.textContent = v.currentTime.toFixed(2) + ' / ' + (v.duration || 0).toFixed(2);
+  }
+  v.addEventListener('timeupdate', () => {
+    t.textContent = v.currentTime.toFixed(2) + ' / ' + (v.duration || 0).toFixed(2);
+  });
+</script>
+</body>
+</html>

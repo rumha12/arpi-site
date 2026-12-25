@@ -1,0 +1,375 @@
+/* ============================================================
+   ARPI — «Margy Chat» skin (по скриншотам chat.narez.xyz)
+   Добавочный слой: не удаляет ни одного существующего стиля
+   и не трогает логику приложения.
+   ============================================================ */
+
+:root,
+html[data-theme],
+html[data-theme="light"],
+html[data-theme="dark"],
+html[data-theme="system"] {
+  --surface: #0b0f0e;
+  --surface-dim: #080c0b;
+  --surface-container-lowest: #070a09;
+  --surface-container-low: #101b15;
+  --surface-container: #1f2923;
+  --surface-container-high: #232c25;
+  --surface-container-highest: #2b362f;
+  --on-surface: #edf3ee;
+  --on-surface-variant: #97a79e;
+  --outline: #31443a;
+  --outline-variant: #ffffff14;
+
+  --nz-bg: #0b0f0e;
+  --nz-card: #1f2923;
+  --nz-card-2: #232c25;
+  --nz-header: #372d26;
+  --nz-accent: #517162;
+  --nz-accent-soft: rgba(81, 113, 98, .28);
+  --nz-text: #edf3ee;
+  --nz-muted: #97a79e;
+}
+
+html, body { background: var(--nz-bg) !important; }
+body {
+  color: var(--nz-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Общий «тёплый» верх, как на фото --- */
+.app { background: var(--nz-bg) !important; }
+.list-pane {
+  background: var(--nz-bg) !important;
+  border-right: 1px solid #ffffff0d !important;
+}
+
+.pane-head {
+  position: relative;
+  padding: calc(18px + env(safe-area-inset-top)) 18px 14px !important;
+  background: linear-gradient(180deg, #372d26 0%, #1b241e 72%, #0b0f0e 100%) !important;
+  border-bottom: 1px solid #ffffff0f;
+}
+.pane-head h2 {
+  font-size: calc(27px * var(--font-scale, 1)) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.035em !important;
+  color: var(--nz-text) !important;
+}
+.pane-head p { color: var(--nz-muted) !important; font-size: calc(12.5px * var(--font-scale, 1)) !important; }
+
+/* --- Поиск --- */
+.search {
+  margin: 10px 14px 6px !important;
+  height: 46px !important;
+  border-radius: 999px !important;
+  border: 1px solid #ffffff12 !important;
+  background: var(--nz-card) !important;
+  box-shadow: none !important;
+  color: var(--nz-muted) !important;
+}
+.search .ico { color: var(--nz-muted) !important; }
+.search input { font-size: calc(14.5px * var(--font-scale, 1)) !important; color: var(--nz-text) !important; }
+.search input::placeholder { color: var(--nz-muted) !important; opacity: .9 !important; }
+
+/* --- Фильтры: Все / Личные / Группы / Каналы --- */
+.chat-filters {
+  display: flex !important;
+  gap: 6px !important;
+  padding: 4px 14px 10px !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chat-filters::-webkit-scrollbar { display: none; }
+.chat-filter {
+  flex: none !important;
+  padding: 8px 15px !important;
+  border-radius: 999px !important;
+  border: 1px solid #ffffff12 !important;
+  background: #ffffff08 !important;
+  color: var(--nz-muted) !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.chat-filter::before { display: none !important; }
+.chat-filter.is-active {
+  background: var(--nz-accent-soft) !important;
+  border-color: rgba(81, 113, 98, .55) !important;
+  color: #cfe9d6 !important;
+  box-shadow: inset 0 1px 0 #ffffff14 !important;
+}
+
+/* --- Подписи ленты --- */
+.nz-feed-labels { display: none; padding: 6px 18px 2px; }
+#app:has(.rail-item[data-view="home"].is-active) .nz-feed-labels { display: block; }
+.nz-feed-you {
+  display: block;
+  font-size: calc(19px * var(--font-scale, 1));
+  font-weight: 800;
+  color: var(--nz-text);
+  margin: 2px 0 12px;
+}
+.nz-feed-pinned {
+  display: block;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--nz-muted);
+  text-transform: none;
+  margin: 4px 0 8px;
+}
+
+/* --- Список чатов --- */
+.list { padding: 4px 12px calc(100px + env(safe-area-inset-bottom)) !important; gap: 7px !important; }
+.list .item {
+  background: var(--nz-card) !important;
+  border: 1px solid #ffffff0a !important;
+  border-radius: 18px !important;
+  padding: 11px 13px !important;
+  box-shadow: none !important;
+}
+.list .item:hover { background: var(--nz-card-2) !important; }
+.list .item.is-active { background: #2a3d32 !important; }
+.list .item .avatar { width: 52px !important; height: 52px !important; border-radius: 50% !important; }
+.item-name { font-size: calc(15.5px * var(--font-scale, 1)) !important; color: var(--nz-text) !important; }
+.item-preview, .item-time { color: var(--nz-muted) !important; }
+.list .badge { background: #3f6b53 !important; color: #eaffef !important; }
+
+/* --- Посты ленты --- */
+.post {
+  background: var(--nz-card) !important;
+  border: 1px solid #ffffff0a !important;
+  border-radius: 18px !important;
+  padding: 14px !important;
+  box-shadow: none !important;
+}
+.post-creator { background: var(--nz-card) !important; border-radius: 18px !important; }
+.post-name { color: var(--nz-text) !important; font-weight: 800 !important; }
+.post-username, .post-time { color: var(--nz-muted) !important; }
+.post-pin-badge {
+  background: #ffd1661f !important;
+  color: #ffd166 !important;
+  border-radius: 999px !important;
+  padding: 3px 9px !important;
+}
+.post-text { color: var(--nz-text) !important; }
+
+/* Никаких рядов кнопок под постами и сообщениями — только меню по долгому нажатию */
+.post-actions,
+.post-act,
+.msg-tools .btn,
+.msg-tools .msg-delete,
+.msg-tools .react-add { display: none !important; }
+
+.post { touch-action: manipulation; }
+.msg-stack .bubble { touch-action: manipulation; }
+
+/* Меню действий, открывающееся по долгому нажатию */
+.nz-action-menu { display: flex; flex-direction: column; gap: 6px; }
+.nz-action {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  background: #ffffff08;
+  color: var(--nz-text);
+  font: inherit; font-size: calc(14.5px * var(--font-scale, 1));
+  font-weight: 600; text-align: left;
+  cursor: pointer;
+}
+.nz-action:hover { background: #ffffff12; }
+.nz-action .ico { width: 20px; height: 20px; color: #9fc9ab; }
+.nz-action.is-danger { color: #ff8a80; }
+.nz-action.is-danger .ico { color: #ff8a80; }
+
+/* --- Чат --- */
+.chat-pane { background: var(--nz-bg) !important; }
+.chat-head {
+  background: linear-gradient(180deg, #372d26 0%, #131c17 82%, #0b0f0e 100%) !important;
+  border-bottom: 1px solid #ffffff10 !important;
+  gap: 8px !important;
+}
+/* Ник больше не перекрывается кнопками: в шапке только «три точки». */
+.chat-head .chat-title { min-width: 0 !important; flex: 1 1 auto !important; }
+.chat-head .chat-title h3,
+.chat-head .chat-title p {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.chat-title h3 { color: var(--nz-text) !important; font-weight: 800 !important; }
+.chat-title p { color: var(--nz-muted) !important; }
+.chat-actions { flex: 0 0 auto !important; margin-left: auto !important; }
+.chat-actions .nz-more-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  border: 1px solid #ffffff12 !important;
+  border-radius: 50% !important;
+  background: #ffffff0a !important;
+  color: var(--nz-text) !important;
+}
+.chat-actions .nz-more-btn .ico { width: 22px !important; height: 22px !important; }
+.messages { background: var(--nz-bg) !important; }
+.bubble.in {
+  background: var(--nz-card) !important;
+  color: var(--nz-text) !important;
+  border-radius: 18px 18px 18px 6px !important;
+}
+.bubble.out {
+  background: #264633 !important;
+  color: var(--nz-text) !important;
+  border-radius: 18px 18px 6px 18px !important;
+}
+.composer { background: #0b0f0e !important; border-top: 1px solid #ffffff0d !important; }
+
+/* --- Нижняя навигация как на фото --- */
+.rail-item.nz-game-tab {
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr) !important; }
+
+  .rail {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    inset: auto 0 0 0 !important;
+    height: calc(64px + env(safe-area-inset-bottom)) !important;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)) !important;
+    gap: 0 !important;
+    justify-content: space-around !important;
+    background: rgba(14, 20, 18, .96) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    border-top: 1px solid #ffffff12 !important;
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, .45);
+  }
+  .rail-item {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0;
+    gap: 2px !important;
+    padding: 5px 0 3px !important;
+    border-radius: 14px !important;
+    color: #8b9b91 !important;
+    font-size: calc(9.5px * var(--font-scale, 1)) !important;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .rail-item .ico {
+    width: 22px !important;
+    height: 22px !important;
+    padding: 3px !important;
+    border-radius: 9px !important;
+    box-sizing: content-box !important;
+    background: transparent !important;
+  }
+  .rail-item.is-active { color: #c4e2cc !important; background: transparent !important; }
+  .rail-item.is-active .ico {
+    background: var(--nz-accent-soft) !important;
+    color: #c4e2cc !important;
+  }
+  .rail-item.is-active span { font-weight: 700 !important; }
+  .rail-item .avatar.avatar-sm { width: 25px !important; height: 25px !important; font-size: 12px !important; }
+
+  .list-pane { padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important; }
+  .fab { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+  .chat-pane { background: var(--nz-bg) !important; }
+}
+
+/* --- Экран профиля/настроек: как скриншот /settings --- */
+.profile-screen {
+  background: linear-gradient(180deg, #2a211b 0%, #101b15 26%, #0b0f0e 100%) !important;
+  padding-bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+}
+.pf-hero {
+  background: linear-gradient(180deg, #372d26 0%, #1a261f 78%, #0b0f0e 100%) !important;
+  border-bottom: 1px solid #ffffff0d !important;
+}
+.pf-hero-bar { position: relative; justify-content: space-between !important; }
+.nz-settings-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: var(--nz-text) !important;
+  font-size: calc(17px * var(--font-scale, 1)) !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+.pf-name { color: var(--nz-text) !important; font-weight: 800 !important; }
+.pf-sub, .pf-music { color: var(--nz-muted) !important; }
+.pf-body { background: var(--nz-bg) !important; }
+.pf-cards .pf-card {
+  background: var(--nz-card) !important;
+  border: 1px solid #ffffff0a !important;
+  border-radius: 16px !important;
+}
+.pf-group {
+  background: var(--nz-card) !important;
+  border: 1px solid #ffffff0a !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+.pf-row {
+  min-height: 58px !important;
+  padding: 10px 12px !important;
+  background: transparent !important;
+  color: var(--nz-text) !important;
+  border-radius: 0 !important;
+}
+.pf-row + .pf-row { border-top: 1px solid #ffffff0b !important; }
+.pf-row:hover { background: #ffffff0a !important; }
+.pf-ico {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: color-mix(in srgb, var(--pf, #517162) 28%, transparent) !important;
+}
+.pf-ico .ico { color: var(--pf, #517162) !important; }
+.pf-ico-rainbow .ico { color: var(--nz-accent) !important; }
+.pf-label { font-size: calc(14.5px * var(--font-scale, 1)) !important; font-weight: 650 !important; color: var(--nz-text) !important; }
+.pf-label small { color: var(--nz-muted) !important; font-weight: 400 !important; }
+.pf-chevron { color: #6f8076 !important; }
+.pf-danger { color: #ff8a80 !important; }
+.pf-version { color: #6f8076 !important; }
+
+/* --- Диалоги в той же палитре --- */
+.dialog, .dialog-wrap .dialog, .bottom-sheet, .sheet, .menu, .popup {
+  background: #1f2923f5 !important;
+  border: 1px solid #ffffff14 !important;
+  border-radius: 22px !important;
+  color: var(--nz-text) !important;
+}
+.dialog h2, .dialog h3, .sheet h2 { color: var(--nz-text) !important; }
+.dialog-sub, .dialog-note { color: var(--nz-muted) !important; }
+
+/* --- Кнопки и поля --- */
+.btn-filled, .btn-primary, .send-btn, .fab {
+  background: #3f6b53 !important;
+  color: #f0fff3 !important;
+}
+.btn-tonal { background: var(--nz-accent-soft) !important; color: #cfe9d6 !important; }
+.btn-text { color: #9fc9ab !important; }
+.field input, .field textarea, .field select { color: var(--nz-text) !important; }
+
+/* --- Игра для мамы тоже в общей палитре --- */
+.nz-game-link { border-color: rgba(81, 113, 98, .45) !important; }
